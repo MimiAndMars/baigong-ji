@@ -9,7 +9,18 @@ const $=query=>document.querySelector(query)
 // Version checks in the server serialize submissions from multiple devices.
 export function connect(s,{loadMatch,popup,close,notify,busy,tap}) {
   let listener
-  const linkedCode=share?share.link:new URL(location.href).searchParams.get('room')
+  const linkedCode=new URL(location.href).searchParams.get('room')
+  function showInvite() {
+    if (location.hash.startsWith('#join=')) popup('join',location.href)
+    else if (s.modal==='join') close()
+  }
+  // A pasted invitation can change only the fragment of an already-open lobby.
+  if (share) window.addEventListener('hashchange',event=>{
+    if (s.room) {
+      history.replaceState(null,'',event.oldURL)
+      notify('你已有座位。要加入其他房间，请先退出当前房间。')
+    } else if (!s.busy) showInvite()
+  })
 
   async function request(op,body,controller=new AbortController()) {
     // An already-running LAN process might still serve the previous API.
@@ -39,7 +50,7 @@ export function connect(s,{loadMatch,popup,close,notify,busy,tap}) {
     s.room=data.room; s.base=data.base
     if (share) s.qr=data.base?share.qr(data.base):''
     const playing=loadMatch(data,!!prev && prev.code===s.room?.code)
-    if (s.room && location.search) history.replaceState(null,'',location.pathname)
+    if (s.room && !share && location.search) history.replaceState(null,'',location.pathname)
     if (prev && !s.room) notify('已离开房间。')
     if (!playing && oldGame && data.game && data.id===oldGame.id) {
       if (oldGame.game.current!==s.room.me && data.game.current===s.room.me) tap(true)
@@ -90,8 +101,9 @@ export function connect(s,{loadMatch,popup,close,notify,busy,tap}) {
       }
       busy(false)
       receive(result)
-      if (op==='state' && linkedCode && !result.room && (location.search || share && location.hash)) {
-        popup('join',share?linkedCode:/^\d{6}$/.test(linkedCode)?linkedCode:'')
+      if (op==='state' && share && !result.room) showInvite()
+      else if (op==='state' && !share && linkedCode && !result.room && location.search) {
+        popup('join',/^\d{6}$/.test(linkedCode)?linkedCode:'')
       } else if (op==='state' && !share && linkedCode && result.room && linkedCode!==result.room.code) {
         notify('你已有座位。要加入其他房间，请先退出当前房间。')
       }

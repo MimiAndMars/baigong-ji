@@ -3,7 +3,6 @@ import {qr,showShare} from './share.js'
 export const unavailable='未能加载游戏资源，请联网刷新重试。'
 export const share={
   qr,show:showShare,
-  link:location.hash.startsWith('#join=')?location.href:null,
   async request(op,fields,controller) {
     const {request}=await import('./online.js')
     return request(op,fields,controller.signal)
