@@ -1,0 +1,12 @@
+#share-game{margin:auto;border:1px solid #b99760;border-radius:14px;padding:clamp(12px,3dvh,26px);background:linear-gradient(125deg,#113c3c,#081d25);color:var(--paper);width:min(580px,92vw);max-height:95dvh}
+#share-game::backdrop{background:#021015ce}
+#share-game header,#share-game article,#share-game section div{display:flex;gap:12px;align-items:center}
+#share-game header{justify-content:space-between;margin-bottom:2dvh;color:#ecd19a}
+#share-game img{width:37%;aspect-ratio:1;border-radius:5px}
+#share-game section{flex:1;min-width:0}
+#share-game h3,#share-game h2,#share-game p{margin:0}
+#share-game h3{font-size:17px;color:#f5d893}
+#share-game p{color:#d5dbcb;line-height:1.6;font-size:14px;margin:8px 0}
+#share-game input{width:100%;background:#041b22;color:#c0d3c9;border:1px solid #547068;border-radius:5px;padding:7px;margin-bottom:10px}
+#share-game small{display:block;color:#92dacb;min-height:17px;margin-top:5px}
+@media(max-height:390px){#share-game header{margin:0 0 4px}#share-game img{max-width:57dvh}#share-game h2{font-size:19px}#share-game section button{min-height:34px;font-size:14px}#share-game p{line-height:1.45;margin:5px 0}}

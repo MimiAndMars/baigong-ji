@@ -1,0 +1,149 @@
+.tools .tool[data-act="league"] {
+  color:#ffdb8c;border-color:#dbb363;background:linear-gradient(150deg,#254547ec,#10232df5);
+}
+@media (max-width:440px) {
+  #landing .tools .tool.with-label {padding:0 11px;gap:5px}
+  #landing .tool[data-act=rules] {width:36px;border-radius:50%}
+  #landing .tool[data-act=rules] span {display:none}
+}
+@media (max-height:460px) and (orientation:landscape) {
+  #landing .tools .tool.with-label {padding:0 10px}
+  #landing .tool[data-act=rules] span {display:none}
+}
+dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);padding:clamp(17px,2.6vw,26px)}
+#panel[open]:is([data-page=settings],[data-page=add]) {display:flex;flex-direction:column}
+#panel:is([data-page=settings],[data-page=add])>:not(.bot-grid) {flex:none}
+.bot-seats {display:grid;gap:7px}
+.bot-seat,.bot-basic {display:grid;grid-template-columns:1fr 18% 18%;gap:7px}
+.bot-basic {grid-template-columns:1fr 1fr}
+.bot-grid {
+  display:grid;grid-auto-rows:max-content;gap:8px;min-height:0;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bba06da8 transparent
+}
+.bot-tier {display:grid;grid-template-columns:88px repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.bot-tier button:only-of-type {grid-column:2/-1}
+.bot-grid button:focus-visible {outline-offset:-3px}
+.gen-two {position:relative;display:block;flex:none}
+.gen-two .portrait {border-color:#79d7c6}
+/* The 5 × 2 sheet contains 4:5 busts. Crop to a circle without stretching. */
+.portrait.artisan {position:relative;overflow:hidden;background:#c78c49}
+.portrait.artisan::before {
+  content:"";position:absolute;inset:-10% 0 -15%;
+  background:url("art-opponents.webp") var(--ax) var(--ay)/500% 200% no-repeat
+}
+.gen-mark {
+  display:grid;place-items:center;position:absolute;bottom:-2px;right:-4px;width:17px;height:15px;
+  font:bold 11px Georgia,serif;color:#e8fff5;border:1px solid #72dcca;border-radius:5px;
+  background:linear-gradient(145deg,#237e79,#0e3d45);box-shadow:0 1px 3px #001c21d9
+}
+.bot-caption {display:flex;align-items:center;color:var(--gold);margin:19px 0 12px;font-size:1.02em}
+.bot-caption .icon {width:1em}
+.bot-caption small {margin-left:auto;color:var(--pale);font:normal 13px "Microsoft YaHei",sans-serif}
+:is(.bot-grid,.bot-seat,.bot-basic) button {
+  border-radius:9px;background:#061b244f;border:1px solid #aacac43b;color:var(--light);min-height:42px;
+}
+:is(.bot-grid,.bot-seat,.bot-basic) button:hover {border-color:var(--gold)}
+:is(.bot-grid,.bot-seat) button[aria-pressed=true] {
+  color:var(--gold);background:#20605c;border-color:#c7a863;box-shadow:inset 0 0 0 2px #072932;
+}
+.bot-seat button:first-child,.bot-grid button {
+  display:flex;align-items:center;gap:11px;text-align:left;padding:8px 12px;min-width:0
+}
+.bot-seat .portrait,.bot-grid .portrait,.bot-profile .portrait {width:53px;height:53px;flex:none;border-radius:50%;border:1px solid #dcbb77}
+.bot-seat .portrait {width:28px;height:28px}
+.bot-seat button:first-child>span:nth-child(2) {font-size:.9em}
+.bot-seat .icon {margin-left:auto;width:14px}
+.bot-grid button {padding:9px 12px}
+.bot-summary {flex:1;min-width:0}
+.bot-name {display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px}
+.bot-name>* {white-space:nowrap}
+.bot-grid b {font-size:1.04em;color:var(--paper)}
+.bot-grid small,.bot-profile small {display:block;color:#bed0ce;font-size:13px;line-height:1.5;margin-top:3px;text-wrap:pretty}
+.bot-grid em {margin-left:auto;font:italic 1em Georgia,serif;color:#e0bf7f}
+.bot-title {font-size:13px;color:#b7ccc4}
+.bot-stars {color:var(--gold);font:13px "Microsoft YaHei",sans-serif;display:inline-flex;align-items:center;gap:5px}
+.bot-stars span {display:inline-flex}
+.bot-stars .icon {width:11px;height:11px}
+.bot-tier .bot-stars {
+  flex-direction:column-reverse;justify-content:center;font:bold 16px var(--serif);
+  background:linear-gradient(90deg,transparent,#d9bd770e);border-right:1px solid var(--line)
+}
+.bot-tier .bot-stars span {align-items:center}
+.bot-tier .bot-stars .icon:nth-child(6) {width:16px;height:16px;stroke-width:2}
+.bot-champion {border:1px solid #d2996f6b;border-radius:4px;padding:0 4px;color:#f9dcb4;background:#8b3323;font-size:11px}
+.bot-profile {display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.bot-profile .bot-stars,.bot-profile .bot-champion {margin-left:9px}
+@media (max-height:900px) {
+  dialog#panel:is([data-page=settings],[data-page=add]) {padding-block:16px;max-height:95svh}
+  #panel:is([data-page=settings],[data-page=add]) .dialog-head {padding-bottom:9px;margin-bottom:11px}
+  #panel[data-page=settings] .dialog-actions {margin-top:13px}
+  .bot-caption {margin:12px 0 9px}
+  .bot-seats,.bot-grid,.bot-tier {gap:6px}
+  .bot-seat button:first-child {padding-block:6px}
+  .bot-grid button {padding-block:6px}
+  .bot-grid .portrait {width:46px;height:46px}
+}
+@media (max-height:770px) {
+  .bot-grid button {padding-block:4px}
+  .bot-grid .portrait {width:43px;height:43px}
+  .bot-grid small {margin-top:2px}
+}
+@media (max-width:775px) {
+  .bot-tier {grid-template-columns:72px repeat(2,minmax(0,1fr))}
+  .bot-grid small {font-size:12px}
+  .bot-grid button {padding-inline:8px;gap:9px}
+  .bot-name {column-gap:6px}
+}
+@media (max-width:690px), (max-height:520px) {
+  .gen-mark {width:14px;height:13px;font-size:10px}
+  .bot-seat button:first-child {gap:7px;padding:6px 8px}
+  .bot-grid,.bot-tier {gap:5px}
+  .bot-tier {grid-template-columns:64px repeat(2,minmax(0,1fr))}
+  .bot-tier .bot-stars {font-size:14px}
+  .bot-tier .bot-stars .icon {width:9px;height:9px}
+  .bot-grid .portrait {width:35px;height:35px}
+  .bot-name {column-gap:5px}
+  .bot-title {font-size:12px}
+  .bot-grid small {font-size:12px;line-height:1.35}
+}
+@media (max-width:560px) {
+  .bot-tier {grid-template-columns:54px repeat(2,minmax(0,1fr))}
+  .bot-tier .bot-stars .icon {width:8px;height:8px}
+  .bot-tier .bot-stars .icon:nth-child(6) {width:12px;height:12px}
+  .bot-grid .portrait {width:26px;height:26px}
+  .bot-grid button {padding:5px;gap:6px}
+  .bot-grid small,.bot-title {font-size:11px}
+  .bot-name {column-gap:4px}
+}
+@media (max-width:520px) {
+  /* Wrap the description below the portrait instead of splitting a tier. */
+  .bot-tier button:not(:only-of-type) {display:grid;grid-template-columns:28px minmax(0,1fr);gap:5px}
+  .bot-tier button:not(:only-of-type) .bot-summary {display:contents}
+  .bot-tier button:not(:only-of-type) small {grid-column:1/-1;margin:0}
+  .bot-tier .bot-name {font-size:12px}
+  .bot-tier .bot-champion {padding:0 2px;font-size:10px}
+}
+@media (max-width:385px),(max-width:530px) and (max-height:520px) {
+  .bot-seat button .portrait,.bot-seat .gen-two,.bot-seat .icon {display:none}
+  .bot-grid button {padding:4px}
+  .bot-name {gap:2px}
+}
+@media (max-width:374px) {
+  .bot .player .gen-two {display:none}
+}
+@media (max-height:520px) {
+  html dialog#panel:is([data-page=settings],[data-page=add]) {padding:10px 15px;font-size:13px}
+  .phone-land dialog#panel:is([data-page=settings],[data-page=add]) {max-height:calc(100dvh - 2 * var(--safe-y) - 10px)}
+  #panel:is([data-page=settings],[data-page=add]) .dialog-head {padding-bottom:5px;margin-bottom:7px}
+  /* Keep the same close action in the header, leaving room for the scrollable tiers. */
+  #panel[data-page=settings] .dialog-head {min-height:41px}
+  #panel[data-page=settings] .dialog-head .tool {display:none}
+  dialog#panel[data-page=settings] .dialog-actions {position:absolute;top:10px;right:15px;margin:0}
+  #panel[data-page=settings] .dialog-actions button {min-height:33px;min-width:84px}
+  .bot-seats:has(.bot-seat:nth-child(2)) {grid-template-columns:repeat(auto-fit,minmax(30%,1fr))}
+  .bot-seats:has(.bot-seat:nth-child(2)) .bot-seat {grid-template-columns:1fr 1fr;gap:3px}
+  .bot-seats:has(.bot-seat:nth-child(2)) .bot-seat button:first-child {grid-column:1/-1;gap:6px;padding:4px 6px}
+  .bot-seats:has(.bot-seat:nth-child(2)) .bot-seat button {min-height:31px;font-size:13px}
+  .bot-caption {margin:6px 0}
+  .bot-caption small {font-size:12px}
+}

@@ -1,0 +1,249 @@
+/* The invitation and seat list share the game's blue and gilt materials. */
+.lan .launch {width:100%;height:clamp(53px,7.3vh,78px);margin-top:17px;font:800 clamp(19px,1.5vw,26px) var(--serif);letter-spacing:.16em}
+.lan .setup h2 {color:#f6d592;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}
+.lan .launch .icon {width:1.12em;stroke-width:2}
+.address {margin-top:clamp(18px,3vh,36px);color:#d5e1dc;font-size:14px}
+.address span {display:block;margin-bottom:9px}
+.copybox {display:flex;gap:4px;align-items:center;background:#03151cd1;border:1px solid #a3976d75;border-radius:7px;overflow:hidden;max-width:100%}
+.copybox input {width:0;flex:1;min-width:0;color:#cee0da;background:none;border:none;padding:10px 0 10px 12px;outline:none;font:14px monospace}
+.copybox input:focus {color:white}
+.copybox button {width:40px;height:38px;display:grid;place-items:center;color:var(--gold);flex:none}
+.copybox button:hover,.text-btn:hover {color:white}
+.address input {text-align:center;padding-left:33px}
+#identity-form label {display:block;margin-bottom:16px;color:var(--paper)}
+#identity-form input,.lobby-actions select {
+  display:block;min-width:0;width:100%;font:inherit;font-size:16px;color:#fff6d9;
+  border:1px solid #ae92588c;border-radius:7px;padding:12px 14px;background:#071f29;
+}
+#identity-form input {margin-top:8px}
+#identity-form input::placeholder {color:#98afb0}
+#identity-form .primary {width:100%;margin-top:24px}
+#room {position:relative;min-height:100svh;display:grid;place-items:center;
+  padding:clamp(35px,6vh,75px) 0;--edge:clamp(10px,1.45vw,26px);isolation:isolate}
+#room .harbor {background:linear-gradient(110deg,#04151db0,transparent 70%),url("art-river.webp") center/cover no-repeat}
+#room:before {content:"";position:absolute;inset:0;background:linear-gradient(115deg,#021217a3,#08242b80 50%,#08192375);z-index:0}
+#room .frame {opacity:.83}
+.salon {width:min(990px,89vw);position:relative;filter:drop-shadow(0 14px 35px #020c13a6)}
+.salon-head,.seat-head,.lobby-actions,.room-foot,.room-foot>div,.slot,.addbot,.invitation,.room-number,.share p,.guest-label {display:flex;align-items:center}
+.salon-head,.lobby-actions,.seat-head,.room-foot {justify-content:space-between}
+.salon-head {padding:0 0 18px}
+.salon-head .wordmark .emblem {height:56px}
+.salon-head .wordmark h1 {font-size:29px}
+.salon-head .wordmark span {padding-left:20px;margin-left:12px;border-left:1px solid #c9b0778f;color:#f9e7c3;letter-spacing:.13em}
+.roombox {display:grid;grid-template-columns:38% minmax(0,1fr);overflow:hidden;position:relative;
+  border:1px solid #d5b16e;border-radius:17px;
+  background:linear-gradient(142deg,#1a4746 0%,#0f3037f7 60%,#081f28fa);
+  box-shadow:inset 0 0 0 4px #061a23,inset 0 0 0 5px #b8925354,0 15px 40px #0209114d}
+.invitation {padding:28px 8%;flex-direction:column;justify-content:center;gap:21px;
+  background:repeating-linear-gradient(-45deg,#efc4800a 0 1px,transparent 1px 11px),
+    repeating-linear-gradient(45deg,#efc4800a 0 1px,transparent 1px 11px),radial-gradient(ellipse at center,#19545452,#03181e8f);
+  border-right:1px solid var(--line);margin:5px 0 5px 5px;border-radius:13px 0 0 13px}
+.room-number {flex-direction:column;gap:4px}
+.room-number small {font-size:14px;color:#e4c88c;letter-spacing:.28em;text-indent:.28em}
+.room-number strong {letter-spacing:.1em;text-indent:.1em;font:700 clamp(32px,3.4vw,46px)/1.2 Georgia,serif;letter-spacing:.1em;font-variant-numeric:lining-nums;color:#ffdf95;text-shadow:0 2px 5px #030d14}
+.qr-frame {display:block;width:min(80%,214px);padding:5px;background:#f6d387;box-shadow:0 0 0 3px #102426,0 0 0 4px #c49b58,0 8px 23px #00141999;border-radius:10px}
+#room-qr,.qr-zoom {display:block;width:100%;aspect-ratio:1;background:white;border-radius:5px}
+.qr-zoom {max-width:min(76vw,340px);margin:0 auto}
+.zoom-tip {text-align:center;margin-top:12px}
+.share {width:100%;min-width:0}
+.share p {justify-content:center;gap:8px;color:#dfebdf;font-size:14px;letter-spacing:.03em;margin-bottom:12px}
+.share p .icon {color:var(--gold)}
+.share input {font:13px Arial,sans-serif}
+.seats {padding:clamp(20px,3vw,38px);display:grid;gap:21px;min-width:0}
+.seat-head {min-height:36px}
+.seat-head h2 {font-size:23px;letter-spacing:.05em;font-weight:800}
+.seat-head small {font:400 16px Georgia,serif;margin-left:8px;color:var(--gold)}
+.addbot,.guest-label {font-size:14px;font-weight:500;gap:5px;color:var(--gold)}
+.addbot {border:1px solid #c99d5f99;border-radius:7px;padding:8px 13px;background:linear-gradient(180deg,#355344,#193b35)}
+.addbot:not(:disabled):hover {border-color:var(--gold);filter:brightness(1.12)}
+.addbot:disabled {opacity:.42}
+.slots,.in-game-list {display:grid;gap:10px;grid-template-rows:repeat(4,1fr)}
+.slot {gap:14px;min-width:0;padding:10px 15px;border-radius:10px;border:1px solid #6d968e61;background:linear-gradient(95deg,#0b262dcb,#102e34a6);min-height:73px}
+.slot.self {background:linear-gradient(95deg,#195449de,#19454270);border-color:#ba995d}
+.slot.empty {border-style:dashed;color:#97afaf;font-size:14px;background:#05192055}
+.vacant,.slot .portrait {flex:none;border:1px solid var(--brass);border-radius:50%;width:46px;aspect-ratio:1}
+.vacant {display:grid;place-items:center;border:1px dashed #9bb5af96;color:#82a6a3}
+.vacant .icon {width:23px;height:23px}
+.ordinal {font:16px Georgia,serif;color:var(--pale)}
+.self .ordinal {color:var(--gold)}
+.identity {display:grid;gap:4px;min-width:0}
+.identity strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.identity em {color:#ebd6a6;font:normal 13px sans-serif}
+.identity small {color:#a9c4c3;font-size:13px}
+.presence {font-size:13px;margin-left:auto;flex:none;color:#abc0bc;display:flex;align-items:center;gap:7px}
+.presence:before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.presence.prepared {color:#89eeca}
+.presence.automatic {color:#f4d090}
+.presence.away {color:#fa9f89}
+.remove {font-size:13px;width:31px;min-height:36px;margin-right:-8px;color:#9dbab8}
+.remove:hover {color:#ffbda2}
+.lobby-actions {gap:16px;border-top:1px solid #c0a36b42;padding-top:21px}
+.lobby-actions label {display:flex;gap:10px;align-items:center;white-space:nowrap;color:#c2d5d2;min-width:0}
+.lobby-actions select {font-size:14px;width:clamp(125px,12vw,175px);cursor:pointer}
+.lobby-actions button {font-size:17px;width:46%;min-height:48px}
+.room-foot {padding:14px 5px 0;text-shadow:0 2px 4px #000;font-size:14px;color:#ebf3ec}
+.room-foot span .icon {margin-right:5px}
+.room-foot>div {gap:4px}
+.text-btn {background:#061b23aa;padding:8px 14px;border-radius:7px;color:#f8e6c3}
+.text-btn[data-lan="close"] {color:#f2b9a1}
+.in-game-list {grid-template-rows:none;margin-bottom:17px}
+.offline-tip {color:#f1c997;font-size:14px;line-height:1.7;margin:12px 0}
+#connection {position:fixed;left:0;right:0;bottom:0;padding:10px;background:#773422;color:#fff6ec;text-align:center;z-index:10}
+.lan .seat.acting {border-color:#84eabe;box-shadow:0 0 16px #35daa335,inset 0 0 0 1px #47c08b5c}
+.lan .player strong,.lan .turn b {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lan .player .strategy {flex:none}
+.lan .seat-role {margin-bottom:9px}
+.lan .turn.waiting b {color:#e5c692}
+.lan .turn.waiting b:before {background:#e1bd74;box-shadow:none}
+.lan #results td {max-width:8em;overflow-wrap:anywhere}
+@media (max-width:980px) {
+  .salon {width:92vw}
+  .seats {padding:22px;gap:14px}
+  .slot {gap:9px;padding:9px 11px;min-height:63px}
+  .lobby-actions {gap:9px}
+  .lobby-actions button {font-size:15px}
+}
+@media (max-width:760px) {
+  #room {padding:25px 0;--edge:7px}
+  .salon {width:91vw}
+  .salon-head {padding:0 3px 10px}
+  .salon-head .wordmark {display:flex;gap:4px}
+  .salon-head .wordmark .emblem {height:32px}
+  .salon-head .wordmark h1 {display:block;font-size:19px}
+  .salon-head .wordmark span,.salon-head .with-label span {display:none}
+  .salon-head .tools {gap:5px}
+  .salon-head .tool {width:33px;height:33px;padding:0}
+  .salon-head .tool .icon {width:16px;height:16px}
+  .roombox {grid-template-columns:minmax(0,1fr)}
+  .invitation {display:grid;grid-template-columns:clamp(93px,30vw,168px) minmax(0,1fr);margin:5px 5px 0;border-right:none;border-bottom:1px solid var(--line);
+    gap:8px 15px;padding:15px 12px;border-radius:11px 11px 0 0}
+  .invitation .qr-frame {width:100%;grid-row:1/3;grid-column:1;padding:2px;border-radius:6px}
+  .invitation .offline-tip {grid-column:1/-1;margin:0}
+  .room-number {align-items:start;gap:1px}
+  .room-number small {font-size:12px;letter-spacing:.12em;text-indent:0}
+  .room-number strong {font-size:clamp(24px,7.4vw,32px);text-indent:0}
+  .share p {font-size:12px;gap:3px;justify-content:flex-start;margin-bottom:6px;letter-spacing:0}
+  .share p .icon {display:none}
+  .share .copybox input {position:absolute;opacity:0;width:1px;height:1px;padding:0;pointer-events:none}
+  .share .copybox button {height:32px;width:100%;display:flex;gap:7px;align-items:center;justify-content:center}
+  .share .copybox button:after {content:"复制邀请链接";font-size:12px}
+  .share .icon {width:16px}
+  .seats {padding:13px 15px 18px;gap:11px}
+  .seat-head h2 {font-size:18px}
+  .seat-head small {font-size:14px;margin-left:3px}
+  .seat-head .addbot {font-size:13px;padding:7px 9px}
+  .slots {gap:7px}
+  .slot {min-height:56px;padding:8px;gap:7px}
+  .slot .ordinal {font-size:13px}
+  .vacant,.slot .portrait {width:36px}
+  .identity {gap:1px}
+  .identity strong {font-size:14px}
+  .identity small,.presence,.identity em {font-size:12px}
+  .presence {gap:4px}
+  .remove {margin-right:-4px}
+  .lobby-actions {padding-top:12px;font-size:13px}
+  .lobby-actions button {min-height:42px;padding:0 6px;flex-shrink:0;font-size:14px}
+  .lobby-actions label {gap:5px}
+  .lobby-actions select {min-width:0;width:min(28vw,145px);font-size:14px;padding:10px 6px}
+  .room-foot {padding:9px 0 0;font-size:12px}
+  .text-btn {padding:8px}
+  .lan .turn {flex:1;min-width:0;gap:7px;justify-content:center}
+  .lan .turn b {display:block;text-overflow:ellipsis}
+  .lan .turn b:before {display:none}
+  .lan #table .wordmark {display:none}
+  .lan #table .tools {gap:0}
+  .lan .bot .player strong {flex:1;text-align:left}
+  .lan .bot .score {flex:none}
+  .lan .setup .address input {font-size:13px}
+  .lan .launch {margin-top:12px;min-height:45px;height:6.8svh}
+}
+@media (max-width:380px) {
+  .slot .ordinal {display:none}
+  .share p {font-size:11px}
+  .room-foot span .icon {display:none}
+  .lan #table header {padding:0 5px}
+  .lan #table .tool {width:29px}
+}
+
+html.phone-land #landing .launch {margin-top:2.8dvh;min-height:0;height:clamp(37px,11dvh,60px);font-size:clamp(16px,4.5dvh,23px)}
+html.phone-land #landing .address {margin-top:3dvh;font-size:clamp(12px,3.3dvh,15px)}
+html.phone-land #landing .address span {margin-bottom:1.3dvh}
+html.phone-land #landing .copybox input {font:clamp(11px,min(2vw,4dvh),15px) Arial,sans-serif;padding:0 0 0 5px}
+html.phone-land #landing .copybox button {height:var(--tap);width:var(--tap)}
+html.phone-land #landing .offline-tip {margin:3dvh 0 0;font-size:clamp(12px,3.4dvh,15px);line-height:1.45}
+
+/* Keep the invite in view while all four seats and the host controls share one rail. */
+html.phone-land #room {
+  --gap:clamp(3px,1.35dvh,11px);
+  --room-type:clamp(12px,3.5dvh,16px);
+  --action:clamp(30px,9dvh,46px);
+  padding:calc(var(--top) + var(--edge) + 2px) calc(var(--right) + 4vw)
+          calc(var(--bottom) + var(--edge) + 2px) calc(var(--left) + 4vw);
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+}
+html.phone-land #room .salon {
+  width:min(100%,208dvh,990px);height:min(100%,680px);min-height:0;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;font-size:var(--room-type);
+}
+html.phone-land #room .salon-head {padding:0 0 var(--gap)}
+html.phone-land #room .wordmark {display:flex;gap:5px}
+html.phone-land #room .wordmark h1 {display:block;font-size:clamp(18px,5.3dvh,31px)}
+html.phone-land #room .emblem {height:var(--tap)}
+html.phone-land #room .roombox {grid-template-columns:36% minmax(0,1fr);min-height:0;border-radius:12px}
+html.phone-land #room .invitation {
+  display:grid;grid-template:min-content minmax(0,1fr) min-content / minmax(0,1fr);place-items:center;container-type:size;
+  padding:var(--gap) 5%;gap:calc(var(--gap) + 3px);min-height:0;
+  margin:5px 0 5px 5px;border:0;border-right:1px solid var(--line);border-radius:9px 0 0 9px;
+}
+html.phone-land #room .room-number {flex-direction:row;align-items:center;gap:1.2vw}
+html.phone-land #room .room-number small {font-size:.97em;letter-spacing:.06em;text-indent:0}
+html.phone-land #room .room-number strong {font-size:clamp(19px,min(6.7dvh,4.1vw),38px);text-indent:0;line-height:1}
+html.phone-land #room .qr-frame {
+  grid-area:2/1;width:auto;max-width:100%;height:100%;min-height:0;max-height:min(100cqw,280px);
+  aspect-ratio:1;padding:3px;border-radius:7px;
+}
+html.phone-land #room .offline-tip {margin:0;font-size:1em}
+html.phone-land #room .share p {justify-content:center;margin-bottom:var(--gap);font-size:.95em;letter-spacing:0}
+html.phone-land #room .seats {
+  grid-template-rows:auto minmax(0,1fr) auto;min-height:0;
+  gap:var(--gap);padding:clamp(7px,2.6dvh,20px) clamp(10px,2.4vw,26px);
+}
+html.phone-land #room .seat-head {min-height:0}
+html.phone-land #room .seat-head h2 {font-size:1.25em}
+html.phone-land #room .seat-head small {font-size:.9em;margin-left:4px}
+html.phone-land #room .addbot {padding:0 10px;min-height:var(--action);font-size:1em}
+html.phone-land #room .slots {grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap)}
+html.phone-land #room .slot {gap:1.2vw;min-height:0;padding:0 1.2vw;font-size:1em;border-radius:7px}
+html.phone-land #room .slot > :is(.vacant,.portrait,.gen-two) {width:auto;height:80%;max-height:51px;aspect-ratio:1;flex:none}
+html.phone-land #room .gen-two .portrait {width:100%;height:100%}
+html.phone-land #room .gen-mark {font-size:10px;width:13px;height:12px;bottom:0;right:-4px}
+html.phone-land #room .vacant .icon {width:56%;height:56%}
+html.phone-land #room .identity {gap:0;line-height:1.18}
+html.phone-land #room .identity strong,html.phone-land #room .ordinal {font-size:1em}
+html.phone-land #room :is(.identity small,.identity em,.presence) {font-size:clamp(10px,3dvh,14px)}
+html.phone-land #room .remove {flex:none;width:var(--action);height:100%;min-height:0;margin-right:-1vw}
+html.phone-land #room .lobby-actions {padding-top:var(--gap);gap:1vw;font-size:1em}
+html.phone-land #room .lobby-actions label {gap:5px}
+html.phone-land #room .lobby-actions select {height:var(--action);padding:0 4px;font-size:1em;width:min(20vw,164px)}
+html.phone-land #room .lobby-actions button {padding:0 4px;min-height:var(--action);font-size:1.07em;white-space:nowrap}
+html.phone-land #room .lobby-actions span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.phone-land #room .room-foot {padding:var(--gap) 0 0;font-size:.98em}
+html.phone-land #room .text-btn {padding:0 10px;min-height:var(--action)}
+@media (max-height:500px),(max-width:760px) {
+  html.phone-land #room .share .copybox input {position:absolute;opacity:0;width:1px;height:1px;padding:0;pointer-events:none}
+  html.phone-land #room .share .copybox button {width:100%;height:var(--action);display:flex;gap:7px;justify-content:center;align-items:center}
+  html.phone-land #room .share .copybox button:after {content:"复制邀请链接";font-size:1em}
+}
+@media (max-height:360px) {
+  html.phone-land #room {--gap:3px}
+  html.phone-land #room .seats {padding:6px 9px}
+  html.phone-land #room .share p {display:none}
+  html.phone-land #room .slot {gap:6px}
+}
+@media (max-height:300px) {
+  html.phone-land #room .identity {display:flex;gap:6px;align-items:baseline}
+  html.phone-land #room .identity small {flex:none}
+  html.phone-land #room .salon-head .wordmark span {display:none}
+  html.phone-land #room .remove {display:flex;align-items:center;justify-content:center}
+}
+

@@ -1,0 +1,331 @@
+/* Keep the leaderboard separate from the game's own turn dialogs. */
+dialog.gem-league {
+  --lg-edge:clamp(15px,2vw,25px);
+  --lg-rule:1px solid #9ebfba26;
+  --lg-dim:#a7c1be;
+  width:min(1120px,calc(100vw - 32px));height:min(760px,calc(100svh - 30px));max-height:none;
+  padding:0 var(--lg-edge);overflow:hidden;font-variant-numeric:tabular-nums;
+  background:radial-gradient(ellipse at top left,#235255,transparent 54%),linear-gradient(115deg,#102e38,#09242d);
+}
+.gem-league[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.gem-league header,.gem-league nav,.gem-league nav button,.gem-league .lg-title,.gem-league .lg-name,
+.gem-league .lg-identity,.gem-league h4,.gem-league .lg-comparison>div,.gem-league footer {display:flex;align-items:center}
+.gem-league header {gap:clamp(12px,2vw,26px);padding:20px 0 17px}
+.gem-league .lg-title {margin-right:auto;gap:13px}
+.gem-league .lg-title>.icon {width:40px;height:40px;color:var(--gold);filter:drop-shadow(0 3px 4px #071720)}
+.gem-league h2 {font-size:25px;letter-spacing:.08em;color:#ffdf9e}
+.gem-league .lg-title p {font-size:13px;line-height:1.4;margin-top:4px;color:#c3dad6}
+.gem-league .lg-heading-line {display:flex;gap:11px;align-items:center;white-space:nowrap}
+.gem-league .lg-season {position:relative;display:inline-flex;align-items:center}
+.gem-league .lg-season select {
+  appearance:none;cursor:pointer;padding:0 25px 0 11px;height:31px;font:inherit;font-size:13px;
+  color:#ffe4a7;border:1px solid #cfb37599;border-radius:7px;background:#071e27ba;
+}
+.gem-league .lg-season select:disabled {padding:0 10px;cursor:default}
+.gem-league .lg-season select:hover {border-color:var(--gold)}
+.gem-league .lg-season option {color:var(--paper);background:#09232c}
+.gem-league .lg-season .icon {position:absolute;right:7px;width:12px;color:var(--gold);pointer-events:none}
+.gem-league nav {border:1px solid #ba9d6366;background:#041b24;border-radius:9px;padding:3px}
+.gem-league nav button {justify-content:center;gap:7px;height:38px;padding:0 16px;border:1px solid transparent;border-radius:6px;color:var(--lg-dim);white-space:nowrap}
+.gem-league nav button[aria-pressed="true"] {color:#ffe09f;border-color:#be985e;background:linear-gradient(160deg,#27645d,#10403e);box-shadow:0 1px 6px #030c10a8}
+.gem-league header .tool {width:38px;height:38px;box-shadow:none}
+.gem-league footer {min-height:46px;justify-content:space-between;color:#bed0ca;font-size:13px}
+.gem-league footer i {display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--tone);margin:0 5px 0 12px}
+.gem-league .lg-body {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr);gap:16px;min-height:0}
+.gem-league .lg-body>* {
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ae94616b transparent;
+  border:1px solid #b5925559;border-radius:11px;background:#061e28b3;
+}
+.gem-league[data-tab="matrix"] .lg-list,.gem-league:not([data-tab="matrix"]) .lg-matrix,.gem-league .lg-back {display:none}
+.gem-league button:focus-visible {outline-offset:-3px}
+.gem-league .portrait {width:35px;aspect-ratio:1;flex:none;border-radius:50%;border:1px solid #d4af6b}
+.gem-league .lg-stars {display:inline-flex;color:var(--gold);white-space:nowrap;align-items:center}
+.gem-league .lg-stars span {display:inline-flex;color:#6a807d69}
+.gem-league .lg-stars .icon {width:13px;height:14px}
+
+/* Keep each season's rows equally spaced when the roster changes. */
+.gem-league .lg-list {display:grid;grid-template-rows:37px repeat(var(--lg-count),minmax(45px,1fr))}
+.gem-league .lg-columns {
+  display:grid;grid-template-columns:40px minmax(0,1fr) 74px 73px 84px 137px;align-items:center;
+  padding:0 14px;gap:7px;text-align:center;
+}
+.gem-league .lg-heading,.gem-league .lg-matrix thead th {font-size:13px;color:var(--lg-dim);background:#0c2731;position:sticky;top:0;z-index:2}
+.gem-league .lg-columns.lg-heading>span:nth-child(2),.gem-league .lg-compare.lg-heading>span:first-child {text-align:left;padding-left:4px}
+.gem-league .lg-row {border-top:var(--lg-rule);position:relative}
+.gem-league .lg-rank {font:600 17px Georgia,serif;color:var(--lg-dim);display:grid;place-items:center;justify-self:center}
+.gem-league .lg-row:nth-of-type(-n+3) .lg-rank {
+  background:linear-gradient(140deg,#fff1ba,#efb951 85%);box-shadow:inset 0 0 0 2px #ffeabe70,inset 0 0 0 3px #66411670;
+  color:#4c340a;width:27px;height:27px;border-radius:50%;
+}
+.gem-league .lg-row:nth-of-type(2) .lg-rank {background:linear-gradient(140deg,#f1f5ff,#94aabf);color:#213343}
+.gem-league .lg-row:nth-of-type(3) .lg-rank {background:linear-gradient(140deg,#ffcf9f,#bd794f);color:#542f1e}
+.gem-league .lg-name {gap:11px;text-align:left;font-weight:bold}
+.gem-league .lg-row .lg-stars {justify-content:center}
+.gem-league .lg-row strong {color:#ffe0a0;font-size:16px}
+.gem-league .lg-rate {color:var(--teal);font-weight:bold;font-size:14px}
+.gem-league .lg-rate i {display:block;height:3px;margin:5px auto 0;width:82%;border-radius:3px;background:linear-gradient(to right,#5ed5b4 var(--score),#5c797854 var(--score))}
+.gem-league .lg-wdl {font-size:14px;color:var(--light)}
+.gem-league .lg-wdl i {font-style:normal;color:#718c89}
+.gem-league .lg-row[aria-pressed="true"] {background:linear-gradient(95deg,#1b675a,#164342);box-shadow:inset 3px 0 #f3ca74,inset 0 0 0 1px #e7ca8559}
+.gem-league .lg-list {scroll-padding-top:37px}
+.gem-league[data-season="3"] .lg-list {--row:40px;grid-template-rows:37px repeat(var(--lg-count),minmax(var(--row),1fr))}
+.gem-league[data-season="3"][data-tab="ranking"] .lg-list {
+  grid-template-rows:44px 37px repeat(var(--lg-count),minmax(var(--row),1fr))
+}
+.gem-league .lg-averages {
+  display:grid;grid-template-columns:1fr 1fr;color:var(--light);font-size:13px;
+  background:linear-gradient(100deg,#bb8c2c26 49%,#1bb59f24 51%);border-bottom:var(--lg-rule)
+}
+.gem-league .lg-averages>span {display:flex;align-items:center;justify-content:center}
+.gem-league .lg-averages b {margin-left:12px;font:600 18px Georgia,serif;color:var(--gold)}
+.gem-league .lg-averages>span+span b {color:var(--teal)}
+.gem-league[data-season="3"] .lg-name .portrait {width:31px}
+
+/* Each row uses the same vertical scale, first through last. */
+.gem-league .lg-compare {
+  display:grid;grid-template-columns:minmax(0,1.5fr) .7fr 1fr 1fr 1fr;align-items:center;
+  text-align:center;gap:5px;padding:0 16px;
+}
+.gem-league .lg-overall {
+  grid-template-columns:40px minmax(115px,1.55fr) repeat(3,1fr) .94fr;padding:0 12px;
+}
+.gem-league .lg-overall.lg-heading>span:first-child {text-align:center;padding:0}
+.gem-league .lg-overall.lg-heading>span:nth-child(2) {text-align:left;padding-left:4px}
+.gem-league .lg-retired {
+  display:grid;place-items:center;min-height:42px;border:var(--lg-rule);
+  border-radius:7px;background:#071d2538;color:var(--lg-dim);font-size:13px;
+}
+.gem-league .lg-help b {color:var(--gold)}
+.gem-league .lg-change {display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}
+.gem-league .lg-change b {min-width:1.3em}
+.gem-league .lg-change small {width:2.5em;color:var(--tone);background:rgba(var(--fill),.2);padding:2px 0;font-size:13px;border-radius:4px}
+.gem-league .lg-change small.even {color:var(--lg-dim);background:none}
+.gem-league .lg-trend {color:var(--gold);display:block;justify-self:center}
+.gem-league .lg-compare .lg-trend {width:78px}
+.gem-league aside .lg-trend {width:100%;max-height:170px;text-anchor:middle;font-size:14px;background:#04192057;border-radius:7px;padding:6px}
+.gem-league .lg-help {font-size:13px;line-height:1.6;color:var(--lg-dim)}
+.gem-league .lg-places>div {display:grid;grid-template-columns:46px 1fr 64px;gap:9px;align-items:center;min-height:25px;font-size:13px;color:var(--light)}
+.gem-league .lg-places span {text-align:right}
+.gem-league .lg-places i {display:block;background:#031b22a6;border-radius:4px;overflow:hidden}
+.gem-league .lg-places b {display:block;height:7px;background:#67cabc}
+.gem-league .lg-places div:first-of-type b {background:var(--gold)}
+
+/* Matrix headings stay attached when scrolling on smaller screens. */
+.gem-league table {width:100%;border-spacing:0;font-size:14px;table-layout:fixed;text-align:center}
+.gem-league th {font-weight:400}
+.gem-league .ahead {--tone:#70f0cd;--fill:24,158,125}
+.gem-league .behind {--tone:#ffc090;--fill:196,102,55}
+.gem-league .even {--tone:#dfebeb;--fill:147,179,181}
+.gem-league .lg-matrix {--axis:97px;scroll-padding:57px 0 0 var(--axis)}
+.gem-league .lg-matrix table {height:100%;min-width:544px}
+.gem-league .lg-matrix th:first-child {width:var(--axis);background:#0c2731;position:sticky;left:0;z-index:1}
+.gem-league .lg-matrix thead th:first-child {z-index:3}
+.gem-league .lg-matrix thead th {height:57px}
+.gem-league .lg-matrix .portrait {width:27px;margin:0 auto 2px}
+.gem-league .lg-matrix .gen-two {width:max-content;margin:auto}
+.gem-league .lg-matrix .gen-mark {font-size:10px;right:-4px;bottom:-2px;width:13px;height:12px}
+.gem-league[data-season="3"] .lg-matrix table {min-width:calc(var(--axis) + var(--lg-count) * 54px)}
+.gem-league[data-season="3"] .lg-matrix thead div {display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:3px;color:var(--gold)}
+.gem-league[data-season="3"] .lg-matrix :is(.portrait,.gen-two) {margin:0}
+.gem-league[data-season="3"] .lg-matrix .portrait {width:25px}
+.gem-league .lg-matrix tbody th {text-align:left;border-top:var(--lg-rule);font-size:14px}
+.gem-league .lg-matrix tbody th>span {display:inline-block;text-align:center;width:34px;color:var(--gold)}
+.gem-league .lg-matrix td {padding:2px;color:#6e8d90;height:calc(100% / var(--lg-count))}
+.gem-league .lg-matrix button {
+  display:block;width:100%;height:100%;min-height:39px;font-size:14px;color:var(--tone);
+  background:rgba(var(--fill),var(--intensity));border-radius:5px;
+}
+.gem-league .lg-matrix button[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--gold);color:var(--paper)}
+
+/* Player sheet and head-to-head view. */
+.gem-league .lg-body aside {
+  display:flex;flex-direction:column;justify-content:space-between;gap:13px;padding:clamp(14px,1.65vw,21px);
+  background:radial-gradient(ellipse 90% 44% at top left,#26545299,transparent),linear-gradient(145deg,#16373b,#0c242d);
+  border-color:#b99b5e85;outline:none
+}
+.gem-league aside>* {flex:none}
+.gem-league .lg-identity {gap:18px}
+.gem-league aside .portrait {width:74px;box-shadow:0 0 0 3px #0b272b,0 0 0 4px #c79d56b8,0 4px 14px #00101499}
+.gem-league .lg-identity div {color:var(--gold);font-size:13px}
+.gem-league .lg-identity .lg-stars {margin-left:10px}
+.gem-league h3 {font-size:24px;letter-spacing:.06em;margin:2px 0;color:var(--paper)}
+.gem-league .lg-identity h3 small {
+  font:500 12px "Microsoft YaHei",sans-serif;vertical-align:middle;display:inline-block;
+  color:#9cecd8;border:1px solid #6dc9b179;border-radius:5px;padding:2px 6px;margin-left:9px;
+}
+.gem-league .lg-identity p {font-size:14px;line-height:1.5}
+.gem-league .lg-occupation {display:block;font-size:13px;color:#bdcfc6;margin:3px 0 5px}
+.gem-league[data-season="4"] .lg-row .lg-stars .icon {width:min(11px,16%);height:14px}
+.gem-league .lg-stats {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px;color:var(--lg-dim)}
+.gem-league .lg-stats span+span {border-left:var(--lg-rule)}
+.gem-league .lg-stats b {display:block;color:var(--gold);font:600 21px Georgia,serif;margin-top:4px}
+.gem-league .lg-records {background:#02191f61;border-radius:7px;padding:3px 5px}
+.gem-league .lg-records th,.gem-league .lg-records td {height:31px}
+.gem-league .lg-records thead {font-size:13px;color:var(--lg-dim)}
+.gem-league .lg-records td,.gem-league .lg-records tbody th {border-top:var(--lg-rule)}
+.gem-league .lg-records td:last-child {color:var(--teal)}
+.gem-league .lg-records th:last-child {width:25%}
+.gem-league .lg-cohorts tr:first-child td {color:var(--gold)}
+.gem-league .lg-cohorts tr:last-child td {color:var(--teal)}
+.gem-league h4 {justify-content:space-between;color:var(--gold);font-size:15px;margin:0 0 9px}
+.gem-league h4 small {color:var(--lg-dim);font-size:12px;font-weight:400}
+.gem-league .lg-opponents>div {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.gem-league .lg-opponents button {background:#031a2161;border:1px solid #51767457;border-radius:6px;font-size:13px;min-height:45px;color:var(--light)}
+.gem-league .lg-opponents b {display:block;font-size:13px;color:var(--tone);margin-top:1px}
+.gem-league:not([data-season="1"]) .lg-opponents>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+.gem-league:not([data-season="1"]) .lg-opponents button {
+  min-height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;
+}
+.gem-league[data-season="3"] .lg-opponents {display:flex;flex-direction:column;flex:1 1 auto;min-height:149px}
+.gem-league[data-season="3"] .lg-opponents>div {
+  align-content:start;overflow:auto;scrollbar-width:thin;scrollbar-color:#ae946180 transparent
+}
+.gem-league .lg-duel {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.gem-league .lg-duel button {color:var(--lg-dim);font-size:13px}
+.gem-league .lg-duel .portrait {margin:5px auto 13px}
+.gem-league .lg-duel .gen-two {width:max-content;margin:5px auto 13px}
+.gem-league .lg-duel .gen-two .portrait {margin:0}
+.gem-league .lg-duel .gen-mark {right:0;bottom:0;width:22px;height:19px;font-size:13px}
+.gem-league .lg-duel b {display:block;font:700 21px var(--serif);color:var(--paper);margin-bottom:5px}
+.gem-league .lg-duel .lg-swap {display:grid;place-content:center;width:42px;height:42px;border:1px solid #cbab68a8;border-radius:50%;color:var(--gold)}
+.gem-league .lg-swap .icon {width:22px;height:22px;margin:-5px 0}
+.gem-league .lg-comparison {color:var(--lg-dim);font-size:14px}
+.gem-league .lg-comparison>div {justify-content:space-between}
+.gem-league .lg-comparison b {color:var(--teal);font:600 23px Georgia,serif}
+.gem-league .lg-comparison b:last-child {color:#ffbf86}
+.gem-league .lg-meter {height:8px;overflow:hidden;border-radius:4px;margin-top:12px;background:#c38a59}
+.gem-league .lg-meter span {height:100%;background:#59c8a9}
+.gem-league .lg-gap {text-align:right;margin-top:8px;font-size:14px}
+.gem-league .lg-gap b {color:var(--gold);padding-left:7px}
+.gem-league .lg-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gem-league .lg-actions button {padding:0 4px;font-size:14px;gap:4px}
+@media (hover:hover) {
+  .gem-league nav button:hover,.gem-league .lg-duel button:hover,.gem-league .lg-back:hover {color:var(--paper)}
+  .gem-league .lg-row:not([aria-pressed="true"]):hover {background:#37686055}
+  .gem-league .lg-matrix button:hover,.gem-league .lg-opponents button:hover {box-shadow:inset 0 0 0 1px var(--gold);filter:brightness(1.25)}
+}
+@media (max-width:1060px) {
+  .gem-league .lg-columns {grid-template-columns:35px minmax(0,1fr) 67px 68px 72px 133px;padding:0 8px;gap:4px}
+  .gem-league .lg-name {gap:7px}
+  .gem-league .lg-actions .icon {display:none}
+  .gem-league .lg-matrix button {font-size:13px}
+  .gem-league nav button {padding:0 12px}
+}
+@media (min-width:961px) {
+  dialog.gem-league[data-season="3"] {height:min(1050px,calc(100svh - 30px));width:min(1240px,calc(100vw - 32px))}
+  .gem-league:not([data-season="1"]) .lg-body aside {gap:9px;padding-block:15px}
+  .gem-league[data-season="3"][data-tab="matrix"] .lg-matrix button {min-height:38px}
+}
+@media (max-height:895px), (max-width:960px) {
+  .gem-league[data-season="3"][data-tab="compare"] .lg-body aside {gap:9px}
+  .gem-league[data-season="3"][data-tab="compare"] .lg-records :is(th,td) {height:27px}
+  .gem-league[data-season="3"] aside .lg-trend {max-height:clamp(118px,calc(100svh - 653px),161px)}
+}
+@media (min-width:961px) and (min-height:960px) {
+  .gem-league[data-season="3"] .lg-body aside {gap:16px;padding-block:22px}
+  .gem-league[data-season="3"] .lg-opponents>div {
+    flex:1;grid-auto-rows:minmax(34px,1fr)
+  }
+}
+@media (min-width:1280px) {
+  dialog.gem-league[data-season="3"][data-tab="matrix"] {width:min(1620px,calc(100vw - 32px))}
+  .gem-league[data-season="3"][data-tab="matrix"] .lg-body {grid-template-columns:minmax(0,1fr) 370px}
+}
+@media (max-width:960px) {
+  dialog.gem-league {width:min(720px,calc(100vw - 16px));height:min(810px,calc(100svh - 20px));--lg-edge:16px}
+  .gem-league .lg-body {grid-template-columns:minmax(0,1fr)}
+  .gem-league nav button {padding:0 8px;font-size:14px}
+  .gem-league h2 {font-size:22px}
+  .gem-league .lg-title>.icon {display:none}
+  .gem-league .lg-body aside {padding:20px max(16px,calc((100% - 420px)/2));gap:15px}
+  .gem-league:not(.lg-details) .lg-body aside,.gem-league.lg-details :is(.lg-list,.lg-matrix) {display:none}
+  .gem-league .lg-back {display:flex;align-items:center;gap:7px;align-self:flex-start;min-height:36px;color:var(--gold)}
+  .gem-league .lg-row[aria-pressed="true"] {box-shadow:none;background:transparent}
+  .gem-league footer {font-size:12px}
+  .gem-league footer span {display:none}
+}
+@media (max-width:715px) {
+  .gem-league header {flex-wrap:wrap;gap:10px;padding:14px 4px 10px}
+  .gem-league .lg-title>.icon {display:block}
+  .gem-league nav {width:100%;order:1}
+  .gem-league nav button {flex:1;min-width:0;padding:0 4px;font-size:14px;height:34px}
+  .gem-league nav :is([data-league-tab="compare"],[data-league-tab="matrix"]) {flex:1.55}
+}
+@media (max-width:640px) {
+  dialog.gem-league {--lg-edge:11px;height:calc(100svh - 14px);width:calc(100vw - 12px)}
+  .gem-league h2 {font-size:20px}
+  .gem-league .lg-title {gap:9px}
+  .gem-league .lg-title>.icon {width:29px;height:29px}
+  .gem-league .lg-title p {font-size:12px}
+  .gem-league[data-season="3"] .lg-list {--row:44px}
+  .gem-league .lg-averages {font-size:12px}
+  .gem-league .lg-averages b {font-size:16px;margin-left:7px}
+  .gem-league .lg-heading-line {gap:8px}
+  .gem-league .lg-season select {height:29px;padding-left:8px;padding-right:22px;font-size:12px}
+  .gem-league nav .icon {display:none}
+  .gem-league .lg-columns {grid-template-columns:31px minmax(0,1fr) 60px 62px 61px;padding:0 6px}
+  .gem-league .lg-compare {grid-template-columns:minmax(0,1.55fr) .7fr 1fr 1fr;padding:0 8px;gap:3px}
+  .gem-league .lg-overall {grid-template-columns:31px minmax(87px,1.5fr) repeat(3,1fr);padding:0 6px}
+  .gem-league .lg-compare>:last-child {display:none}
+  .gem-league .lg-change {gap:4px;font-size:15px}
+  .gem-league .lg-change small {font-size:12px;width:2.1em}
+  .gem-league .lg-row {font-size:14px}
+  .gem-league .lg-name .portrait {width:31px}
+  .gem-league .lg-row strong,.gem-league .lg-rate {font-size:14px}
+  .gem-league .lg-row .lg-stars .icon {width:12px}
+  .gem-league .lg-wdl,.gem-league .lg-columns.lg-heading span:last-child {display:none}
+  .gem-league .lg-body aside {padding:12px 14px 16px}
+  .gem-league footer {min-height:42px;line-height:1.5;padding:6px 4px 10px}
+  .gem-league.lg-details footer {display:none}
+  .gem-league.lg-details .lg-body {margin-bottom:12px}
+  .gem-league .lg-matrix table {min-width:526px}
+  .gem-league .lg-matrix {--axis:83px}
+  .gem-league .lg-matrix tbody th>span {width:28px}
+}
+@media (max-width:420px) {
+  .gem-league nav button {font-size:13px;padding:0 1px}
+}
+@media (max-width:380px) {
+  .gem-league .lg-title>.icon {display:none}
+  .gem-league:not([data-season="1"]) .lg-opponents button {padding:0 6px;font-size:12px}
+  .gem-league .lg-averages>span>span {display:none}
+  .gem-league .lg-averages b {font-size:15px;margin-left:4px}
+  .gem-league[data-season="3"] .lg-name .portrait {width:26px}
+  .gem-league .lg-columns {grid-template-columns:26px minmax(0,1fr) 45px 52px 56px;gap:3px;padding:0 3px}
+  .gem-league .lg-compare {padding:0 5px;gap:1px}
+  .gem-league .lg-overall {grid-template-columns:28px minmax(76px,1.55fr) repeat(3,1fr);padding:0 2px}
+  .gem-league .lg-overall .lg-change {gap:2px}
+  .gem-league .lg-overall .lg-change small {width:1.9em}
+  .gem-league .lg-overall .lg-name .portrait {width:23px}
+  .gem-league .lg-overall .lg-name {font-size:13px;gap:6px}
+  .gem-league .lg-row .lg-stars .icon {width:9px}
+  .gem-league .lg-heading,.gem-league .lg-row strong,.gem-league .lg-rate {font-size:13px}
+  .gem-league .lg-name {gap:5px}
+  .gem-league .lg-name .portrait {width:27px}
+  .gem-league .lg-actions .icon {display:none}
+  .gem-league aside .portrait {width:63px}
+}
+@media (max-height:725px) {
+  .gem-league header {padding-top:12px;padding-bottom:10px}
+  .gem-league footer {min-height:38px}
+  .gem-league .lg-body aside {padding-top:11px;padding-bottom:14px;gap:9px}
+  .gem-league .lg-records th,.gem-league .lg-records td {height:27px}
+  .gem-league .lg-stats b {font-size:19px}
+  .gem-league .lg-opponents button {min-height:40px}
+  .gem-league[data-season="3"] .lg-opponents {min-height:109px}
+}
+@media (max-height:500px) {
+  .gem-league .lg-title>.icon,.gem-league .lg-title p {display:none}
+  .gem-league h2 {font-size:18px}
+  .gem-league nav button {height:30px}
+}
+@media (max-height:500px) and (min-width:610px) {
+  .gem-league header {flex-wrap:nowrap}
+  .gem-league nav {width:auto;order:0}
+  .gem-league nav button,.gem-league nav :is([data-league-tab="compare"],[data-league-tab="matrix"]) {flex:none;padding:0 6px}
+  .gem-league nav .icon {display:none}
+}
+@media (max-width:960px) and (min-height:580px) {
+  .gem-league .lg-list {grid-template-rows:33px repeat(var(--lg-count),minmax(36px,1fr))}
+  .gem-league .lg-list .portrait {width:clamp(26px,3.8svh,34px)}
+}

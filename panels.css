@@ -1,0 +1,86 @@
+/* Dialogs are native modal surfaces, including mandatory turn decisions. */
+html:has(dialog[open]) {overflow:hidden}
+dialog {
+  width:min(530px,94vw);max-width:none;max-height:90svh;background:linear-gradient(152deg,#1a4146,#0c2931 65%,#12343b);
+  color:var(--paper);border:1px solid #e3c17c;box-shadow:inset 0 0 0 4px #0b2329,inset 0 0 0 5px #d3b76b59,0 24px 70px #000a;
+  padding:clamp(19px,3vw,30px);border-radius:15px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ac9360 transparent;
+  font-size:15px
+}
+dialog::backdrop {background:#010b12b5;backdrop-filter:blur(4px)}
+.dialog-head,.dialog-actions,.card-detail,.payment,.blind,.requirements,.patron,.patron-list,.records li,.badge {display:flex;align-items:center;gap:12px}
+.dialog-head {justify-content:space-between;padding-bottom:14px;margin-bottom:19px;border-bottom:1px solid var(--line)}
+.dialog-head h2 {font-size:1.4em;color:var(--gold);letter-spacing:.08em}
+.dialog-head .tool {height:32px;width:32px;background:none;border-color:#dec48388;box-shadow:none}
+.dialog-head .icon {width:17px;height:17px}
+.dialog-actions {margin-top:23px}
+.dialog-actions button {flex:1;padding:0 8px}
+dialog p {font-size:.96em;line-height:1.75;color:#c1d4d3}
+dialog h3 {font-size:1.1em;color:#ffe0a5}
+dialog h3 :is(.gem,.icon) {margin-right:7px}
+.change {font-size:.92em;border:1px solid #819b9775;border-radius:6px;color:var(--light);padding:7px 17px}
+.picked {color:#ffde9e;background:#1a5450;border-color:#dab373!important;box-shadow:inset 0 0 0 2px #062c32}
+.card-detail,.blind {gap:22px}
+.sample {width:35%;aspect-ratio:4/5;flex:none}
+.blind .sample {width:27%;aspect-ratio:2/3}
+.card-detail>div:nth-child(2) {flex:1}
+.card-detail p,.blind p {font-size:.88em;margin:6px 0;color:#acc6c4}
+.price {display:grid;grid-template-columns:1.8fr repeat(5,1fr);align-items:center;text-align:center;line-height:1.7;font-size:.98em}
+.price .gem {justify-self:center}
+.price span {text-align:left;color:var(--light);font-size:.9em}
+.warn {color:#ffbd90}
+.payment {margin:20px 0 12px;gap:9px;min-height:56px;flex-wrap:wrap;padding:10px 13px;background:#00141c66;border-radius:8px}
+.payment strong {margin-right:4px}
+.payment small {color:#ffd891}
+.badge {gap:2px}
+.change {font-size:.83em;margin-left:auto;color:var(--gold);padding:6px 9px}
+.reserve-note {font-size:.9em}
+.return-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.return-grid button {display:grid;justify-items:center;gap:10px;padding:14px 3px 9px;font-size:.9em;border:1px solid #b4ad8459;border-radius:9px}
+.return-grid button:disabled {opacity:.4}
+.return-grid .chip {width:min(13vw,54px);height:auto}
+.return-grid button {row-gap:14px}
+dialog .error {color:#ffcc95;margin-top:16px}
+.return-grid b {color:var(--gold)}
+.patron {gap:18px;text-align:left}
+.patron .portrait {width:min(20vw,85px);aspect-ratio:1;border-radius:9px;box-shadow:0 0 0 1px var(--brass)}
+.patron-choice {border:1px solid var(--line);width:100%;padding:12px;border-radius:8px;margin-top:12px}
+.patron+p {margin-top:16px}
+.requirements {margin-top:9px;gap:8px;flex-wrap:wrap;color:var(--light)}
+.requirements .met {color:#76eecb}
+.requirements .gem {margin-right:4px}
+.assets .holdings,.patron-list {margin:10px 0 18px}
+.purchases {display:grid;grid-template-columns:repeat(5,1fr);margin:10px 0;gap:6px}
+.purchases .card {aspect-ratio:4/5}
+.records {list-style:none;padding:0}
+.records li {padding:13px 0;color:#d1e5e2;border-bottom:1px solid #ecdcab20;font-size:.93em}
+.records b {color:#f8dea4}
+.records small {display:block;color:#9fb6b8;min-width:52px}
+.records em {white-space:nowrap;margin-left:auto;font-style:normal;color:var(--gold)}
+.rules h3:not(:first-child) {margin-top:18px}
+.rules p {margin-top:7px}
+[data-page=results] {width:min(585px,94vw)}
+.winner {text-align:center}
+.winner .icon {font-size:34px;color:var(--gold)}
+.winner h3 {font-size:1.8em;margin:5px auto 10px}
+#results table {width:100%;border-collapse:collapse;text-align:center;margin:20px auto 0;font-size:.94em;color:var(--light)}
+#results th {font-weight:400;font-size:.9em;color:var(--pale)}
+#results :is(th,td) {padding:10px 2px;border-bottom:1px solid #fdd58626}
+#results .won {color:var(--gold);font-weight:700;background:#e4ae4121}
+@media (max-width:540px) {
+  dialog {font-size:14px;padding:18px}
+  .card-detail,.blind,.patron {gap:10px}
+  .price {font-size:.92em;line-height:1.68}
+  .card-detail p {font-size:.82em}
+  .sample {width:33%}
+  .payment {gap:6px;margin:12px 0;padding:8px}
+  .change {font-size:.87em;padding:6px}
+  .dialog-head {margin-bottom:13px;padding-bottom:10px}
+  .purchases {grid-template-columns:repeat(4,1fr)}
+  .return-grid {gap:5px}
+  .return-grid button {font-size:12px}
+  .patron-choice {padding:8px}
+  .requirements {font-size:13px}
+  .requirements .gem {margin-right:2px}
+  #results table {font-size:12px}
+}
+

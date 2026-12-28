@@ -1,0 +1,73 @@
+/* 百工集 · 牌、商号与声音设置。图集按行排列，不同设备使用同一格。 */
+:root {--kai:KaiTi,STKaiti,"Kaiti SC",var(--serif)}
+.wordmark .emblem {color:#edc67d}
+#landing .english {font-family:var(--kai);font-weight:700;letter-spacing:.42em;color:#ffe0a1}
+#landing .brand h1,#table .wordmark h1,#room .wordmark h1 {font-family:var(--kai)}
+#landing .harbor:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#051e1ee6 0%,#0a2827a8 29%,#09292408 63%)}
+#landing .harbor {background-position:center,center,52% center}
+#landing .setup h2 {text-shadow:0 2px 5px #092121}
+#landing .primary,#room .primary {background:linear-gradient(175deg,#be5132,#8c271b);color:#ffedc0;border:1px solid #dfa75c;box-shadow:inset 0 0 0 3px #8e3126,inset 0 0 0 4px #edc57185,0 3px 7px #19160777;text-shadow:0 1px #602814}
+#landing .primary:hover,#room .primary:hover {filter:brightness(1.13)}
+#table {--mat:radial-gradient(ellipse at top,#174640,#092928 92%)}
+#table header {background:linear-gradient(#081f20,#0a2827)}
+#table .deck .roman,.blind .roman {font-family:var(--kai);font-weight:600}
+.gem {position:relative;border-radius:100%;overflow:hidden;aspect-ratio:1}
+.gem:before {content:"";position:absolute;inset:-4.35%;background:url('art-goods.webp') var(--coin-x) var(--coin-y)/300% 200% no-repeat;transform:translateY(1.3%)}
+.chip:before {display:none}
+.chip {background:#a57f3f}
+.chip .gem,.bonus .gem {position:absolute;width:100%;height:100%;inset:0;filter:none}
+.bonus {border:none;box-shadow:0 1px 5px #130e00de}
+.portrait.seal-avatar,.phone-land .roster .player .portrait.seal-avatar {display:grid;place-items:center;background:#9d3524;color:#ffe1ad;font-family:var(--kai);font-weight:700;border-radius:24%;outline:1px solid #ecc78a99;outline-offset:-4px}
+.seal-avatar.seal-1 {background:#245e63}
+.seal-avatar.seal-2 {background:#784537}
+.seal-avatar.seal-3 {background:#2b425e}
+.portrait.guest-art {background-image:url("art-guests.webp");background-size:500% 200%}
+.patron .portrait.guest-art {aspect-ratio:4/5}
+.noble .portrait.guest-art {width:max(101cqw,82cqh);aspect-ratio:4/5;top:54%}
+.noble:before {background:linear-gradient(0deg,#0d1e19d9,transparent 42%)}
+.noble .costs {width:100%;left:0;justify-content:center;gap:4cqw}
+.noble .cost {border-radius:14%;font-family:Georgia,serif}
+.card .scene {background-size:500% 300%;width:max(102cqw,77cqh);aspect-ratio:3/4}
+.card:before {background:linear-gradient(0deg,#061e1ef7,#061719ab 13%,transparent 39%,transparent 78%,#311e0b40)}
+.card .points {background:linear-gradient(100deg,#80271b,#bb432c 45%,#791e16);color:#fff1ce}
+.card .craft-name {position:absolute;inset:auto 0 4%;text-align:center;color:#ffefcf;letter-spacing:.08em;font:700 min(10cqw,11cqh) var(--serif);text-shadow:0 1px 3px #140d04}
+.card:not(.mini) .costs {flex-direction:column;gap:min(1.8cqw,1.25cqh);bottom:17%;left:5%}
+.card:not(.mini) .cost {width:min(18.5cqw,13.7cqh);font-size:min(12.8cqw,10cqh)}
+.card .canbuy {left:auto;right:5%;top:auto;bottom:20%}
+.card.mini .craft-name,.purchases .craft-name {display:none}
+.card.mini .costs,.purchases .card:not(.mini) .costs {bottom:5%;flex-direction:row}
+.currencies {display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap;padding-block:12px}
+.currencies>span {display:grid;justify-items:center;gap:6px;font-size:14px;color:#f0cc88}
+.currencies .gem {width:2.15em;height:2.15em}
+.preferences {display:grid;gap:18px;padding:4px 0}
+.preferences fieldset {padding:0;border:0;margin:0;min-width:0}
+.preferences legend,.preferences label {color:#ebcc92;font-weight:500}
+.preferences legend {padding:0;margin-bottom:9px}
+.preferences fieldset>div,.preferences label {display:flex;align-items:center;gap:8px}
+.preferences button {flex:1;white-space:nowrap;background:#102e30;color:#ddd6bb;padding:10px 3px;border-radius:5px;border:1px solid #ccb88652}
+.preferences button[aria-pressed=true] {background:#f1d293;color:#1d3028;border-color:#ffe7af;font-weight:bold}
+.preferences button:hover {border-color:#f5d395}
+.preferences input {flex:1;min-width:0;accent-color:#e4be75}
+.preferences output {width:3.3em;text-align:right;font-variant-numeric:tabular-nums}
+#sound-status:empty {display:none}
+#sound-status {color:#ffae93}
+@container (max-height:120px) or (min-aspect-ratio:6/5) {
+  .card .craft-name {display:none}
+  .card:not(.mini) .costs {flex-direction:row;bottom:5%;gap:1.5cqw}
+  .card:not(.mini) .cost {width:min(20cqw,25cqh);font-size:min(15cqw,19cqh)}
+  .card .canbuy {top:39%;bottom:auto}
+}
+@media(max-width:700px) and (orientation:portrait) {
+  #landing .harbor:after {background:linear-gradient(0deg,#081f20 3%,#081f20a6 50%,transparent)}
+  .preferences button {font-size:13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .preferences {gap:9px}
+  .preferences legend {margin:0}
+  .preferences fieldset {display:grid;grid-template-columns:5.5em 1fr;align-items:center}
+  .preferences legend {float:left}
+  .preferences button {padding:7px 4px}
+  .preferences label {gap:1em}
+  .phone-land .patron .portrait.guest-art {width:min(62px,17dvh);flex:none}
+  .phone-land .stack {gap:.3em}
+}
