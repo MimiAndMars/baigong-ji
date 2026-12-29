@@ -61,9 +61,17 @@ button svg,button img {pointer-events:none}
 .emblem {width:clamp(80px,min(9vw,14vh),165px);display:block;flex:none;filter:drop-shadow(0 3px 5px #00121f)}
 .crest:before,.crest:after {content:"";width:22%;height:1px;background:linear-gradient(90deg,transparent,#deac5e)}
 .crest:after {transform:rotate(180deg)}
-.brand h1,.wordmark h1 {background:linear-gradient(175deg,#fff9d4 13%,#ffe8a7 38%,#f5cd77 60%,#dfaa51 80%,#ffd793);background-clip:text;color:transparent;
+.brand h1,.wordmark h1 {--gilding:linear-gradient(175deg,#fff9d4 13%,#ffe8a7 38%,#f5cd77 60%,#dfaa51 80%,#ffd793);background:var(--gilding);background-clip:text;color:transparent;
   filter:drop-shadow(0 2px #825522) drop-shadow(0 3px 4px #0009);white-space:nowrap}
 .brand h1 {font-size:calc(var(--menu-width) * .245);letter-spacing:.16em;line-height:1.23;text-indent:.16em;font-weight:900}
+@supports (mask-size:contain) or (-webkit-mask-size:contain) {
+  .brush-title .brand h1 {position:relative;background:none}
+  .brush-title .brand h1::before {
+    content:"";position:absolute;inset:0 1.6% 0 -1.6%;background:var(--gilding);
+    -webkit-mask:url("art-baigong-title.png") center/contain no-repeat;
+    mask:url("art-baigong-title.png") center/contain no-repeat
+  }
+}
 .subtitle {font:500 calc(var(--menu-width) * .05) var(--serif);letter-spacing:.42em;margin:9px 0 0;line-height:1}
 .subtitle i {position:relative;width:12%;height:1px;background:linear-gradient(90deg,transparent,#e9c27e);margin:0 1.25em}
 .subtitle i:after {content:"";display:block;position:absolute;right:0;top:-2px;width:5px;height:5px;background:#ffd983;transform:rotate(45deg)}
@@ -172,17 +180,21 @@ html.phone-land #landing .level {min-height:var(--tap);margin:1dvh auto;font-siz
 html.phone-land #landing .start {min-height:0;height:clamp(38px,12dvh,62px);font-size:clamp(16px,4.85dvh,26px);gap:8%}
 html.phone-land #landing .continue {min-height:var(--tap);margin-top:1dvh;font-size:clamp(13px,3.6dvh,16px)}
 @media (max-height:440px) {
-  html.phone-land #landing .menu:has(.continue) .crest,
-  html.phone-land .lan #landing .crest {display:none}
+  html.phone-land #landing .menu:has(.continue) .emblem {width:11.5dvh}
+  html.phone-land #landing .menu:has(.continue) .setup {margin-top:2.4dvh}
+  html.phone-land #landing .menu:has(.continue) .level {margin:0 auto}
 }
 @media (max-width:680px) {
   html.phone-land #landing .tools .tool[data-act="league"] {width:var(--tap);padding:0}
   html.phone-land #landing .tool[data-act="league"] span {display:none}
 }
 @media (max-height:355px) {
-  html.phone-land #landing .crest {display:none}
+  html.phone-land #landing .menu:has(.continue) .crest,html.phone-land .lan #landing .crest {display:none}
   html.phone-land #landing .setup {margin-top:3.2dvh}
   html.phone-land #landing .level {margin:0 auto}
+}
+@media (max-height:319px) {
+  html.phone-land #landing .crest {display:none}
 }
 @media (max-height:285px) {
   html.phone-land #landing .subtitle,html.phone-land #landing .setup h2 {display:none}

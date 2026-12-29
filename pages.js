@@ -3,6 +3,12 @@ import {cardName,nobleName,escapeText,icon,tool,gem,chip,frame,emblem,pawns,poin
 import {players} from './players.js'
 
 export const gameTitle='百工集'
+// Keep the text heading visible until the calligraphy has loaded.
+if (typeof Image !== 'undefined') {
+  const lettering=new Image()
+  lettering.onload=()=>document.documentElement.classList.add('brush-title')
+  lettering.src='art-baigong-title.png'
+}
 export const brand=`<div class="brand">
   <div class="crest">${emblem}</div>
   <h1>${gameTitle}</h1>

@@ -44,10 +44,17 @@ const paths = {
 export const icon = key => `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`
 export const gem = i => `<span role="img" aria-label="${stones[i]}" title="${stones[i]}（${hues[i]}）" class="gem" style="--coin-x:${i%3*50}%;--coin-y:${Math.floor(i/3)*100}%"></span>`
 export const tool = (key,act,title,label='') => `<button data-act="${act}" aria-label="${title}" title="${title}" class="tool ${label?'with-label':''}">${icon(key)}${label?'<span>'+label+'</span>':''}</button>`
-export const emblem = `<svg class="emblem" viewBox="0 0 120 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
- <path d="M60 3 100 43 60 83 20 43Z M60 10 93 43 60 76 27 43Z M3 43h26m62 0h26"/>
- <path d="M60 43C39 29 60 17 60 17S81 29 60 43C74 22 86 43 86 43S74 64 60 43C81 57 60 69 60 69S39 57 60 43C46 64 34 43 34 43S46 22 60 43Z"/>
- <circle cx="60" cy="43" r="5" fill="#a23b27"/></svg>`
+// 青花玉壶春瓶，瓶身饰莲，左右接如意云纹。
+export const emblem = `<svg class="emblem" viewBox="0 0 120 86" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+ ${['','translate(120 0) scale(-1 1)'].map(t=>`<g transform="${t}">
+  <path d="M0 43h17a6 6 0 1 0-6-6 M23 37c-1-10 10-14 16-9 M9 50h19c-7 0-7 10 1 10h3"/>
+  <path fill="currentColor" stroke="none" d="m27 16 3-6 3 6-3 6zM15 64l5-3 5 3-5 3z"/>
+ </g>`).join('')}
+ <path fill="#144463" d="M48 68h24l2 9H46z"/>
+ <path fill="#ffedc3" d="M48 8h24c-12 16-3 22 6 32 16 18 2 32-18 32S26 58 42 40C51 30 60 24 48 8Z"/>
+ <path fill="#174f76" stroke="none" d="M52 13h16l-2 6H54zM53 26h14l4 6H49ZM60 59Q48 49 60 37q12 12 0 22M58 60Q45 60 43 46q10 1 15 14m4 0q13 0 15-14-10 1-15 14M39 59q21 12 42 0c-7 16-35 16-42 0"/>
+ <path stroke-width="4" stroke-linecap="round" d="M48 8h24M46 77h28"/>
+</svg>`
 export const frame = `<div class="frame" aria-hidden="true">${Array.from({length:4},()=>`<svg viewBox="0 0 90 90"><path d="M3 86V32L14 21 3 10 10 3l11 11L32 3h54M0 23h13l10-10V0M3 48l12-13-2-6M48 3 35 15l-6-2"/><path fill="currentColor" d="m19 23 4-4 5 4-5 5zM3 58l3 5-3 5-3-5zM58 3l5-3 5 3-5 3z"/></svg>`).join('')}</div>`
 export const pawns = n => `<svg class="pawns" aria-hidden="true" viewBox="0 0 64 36" fill="currentColor" stroke-width="1.25" stroke-linejoin="round">${(n===1?[[32,2,1]]:n===2?[[21,6,.84],[40,2,1]]:[[15,8,.77],[49,8,.77],[32,2,1]]).map(([x,y,s])=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-11 31v-2q0-3 3-3c0-4 4-5 4-11q-5-3 0-5A6 6 0 1 1 4 10q5 2 0 5c0 6 4 7 4 11q3 0 3 3v2Z"/><path fill="none" d="M-8 26H8M-4 15h8"/></g>`).join('')}</svg>`
 export const costs = list => `<span class="costs">${list.map((n,i)=>n?`<b class="cost c${i}" title="${stones[i]} × ${n}"><span class="sr">${hues[i]}</span>${n}</b>`:'').join('')}</span>`
