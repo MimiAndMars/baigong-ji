@@ -159,9 +159,6 @@ html.phone-land {
   .phone-land #panel .price {font-size:.96em;line-height:1.36}
   .phone-land .payment {margin:7px 0;min-height:32px;padding:4px 9px}
   .phone-land .change {padding:4px 8px}
-  .phone-land .return-grid {grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
-  .phone-land .return-grid button {padding:6px 0;gap:6px}
-  .phone-land .return-grid .chip {width:34px}
   .phone-land .winner {display:flex;align-items:center;justify-content:center;gap:10px}
   .phone-land .winner h3 {font-size:1.3em;margin:0}
   .phone-land .winner .icon {font-size:18px}

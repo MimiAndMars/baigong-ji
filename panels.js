@@ -60,15 +60,35 @@ function blind(s) {
     actions(secondary('close','返回'),over(g)?'':primary('reserve','确认预留',!s.match.actions.some(a=>a.tier===tier))))
 }
 function returnPanel(s) {
-  const p=s.match.game.players[mySeat(s.match)], excess=sum(p.tokens)-10
+  const {tokens}=s.match.game.players[mySeat(s.match)]
+  const total=sum(tokens), limit=10, selected=sum(s.chosen)
+  const remaining=total-selected, needed=remaining-limit
   const options=compatible(s.match.actions,s.chosen)
-  return shell('退还筹码',`
-    <p>你有 ${sum(p.tokens)} 枚筹码，需退回 ${excess} 枚。可以退回刚取得的筹码或金锭。</p>
-    <div class="return-grid">${p.tokens.map((n,i)=>`
-      <button data-return="${i}" ${disable(!s.chosen[i]&&!options.some(a=>a.tokens[i]>s.chosen[i]))} class="${s.chosen[i]?'picked':''}">
-        ${chip(i)}<span>${stones[i]} × ${n}</span><b>${s.chosen[i]?'退 '+s.chosen[i]:'—'}</b>
-      </button>`).join('')}</div>`+
-    actions(secondary('clear','重新选择'),primary('return',`确认退回 ${sum(s.chosen)}/${excess}`,sum(s.chosen)!==excess)),true)
+  const columns=tokens.map((held,i)=>{
+    const chosen=s.chosen[i], left=held-chosen
+    const canAdd=options.some(a=>a.tokens[i]>chosen)
+    const hint=canAdd?'点按增加一枚':chosen?'点按取消这类货币':''
+    return `<button data-return="${i}" class="${chosen?'picked':held?'':'empty'}"
+      aria-label="${stones[i]}，持有 ${held} 枚，已选退 ${chosen} 枚，退后剩 ${left} 枚。${hint}"
+      ${disable(!chosen&&!canAdd)}>
+      <span class="return-kind">${chip(i)}${stones[i]}</span>
+      <b data-held>${held}</b>
+      <span class="return-amount">${chosen?`−<b data-selected>${chosen}</b>`:'—'}</span>
+      <b data-left>${left}</b>
+    </button>`
+  }).join('')
+  return shell(`退还筹码<small>最多保留 ${limit} 枚</small>`,`
+    <div class="return-counts ${needed?'':'ready'}" role="status" aria-atomic="true">
+      <span>当前持有 <b data-count-held>${total}</b> 枚</span>
+      <span>退还后 <b data-count-remaining>${remaining}</b> 枚</span>
+      <span>还需选 <b data-count-needed>${needed}</b> 枚</span>
+    </div>
+    <div class="return-grid">
+      <div class="return-labels" aria-hidden="true"><span>货币</span><span>持有</span><span>退还</span><span>剩余</span></div>
+      ${columns}
+    </div>
+    <p class="return-hint">点按货币逐枚选择，选满后再点可取消。新拿的货币和金锭也能退。</p>`+
+    actions(secondary('clear','重新选择'),primary('return',`确认退回 ${selected}/${total-limit}`,needed!==0)),true)
 }
 function nobleDetails(n,p) {
   return `<div class="patron">${patron(n.id)}

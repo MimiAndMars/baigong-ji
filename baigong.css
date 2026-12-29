@@ -1,7 +1,7 @@
 /* 百工集 · 牌、商号与声音设置。图集按行排列，不同设备使用同一格。 */
 :root {--kai:KaiTi,STKaiti,"Kaiti SC",var(--serif)}
 .wordmark .emblem {color:#edc67d}
-#landing .english {font-family:var(--kai);font-weight:700;letter-spacing:.42em;color:#ffe0a1}
+#landing .subtitle {font-family:var(--kai);font-weight:700;letter-spacing:.42em;color:#ffe0a1}
 #landing .brand h1,#table .wordmark h1,#room .wordmark h1 {font-family:var(--kai)}
 #landing .harbor:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#051e1ee6 0%,#0a2827a8 29%,#09292408 63%)}
 #landing .harbor {background-position:center,center,52% center}
@@ -40,10 +40,10 @@
 .currencies>span {display:grid;justify-items:center;gap:6px;font-size:14px;color:#f0cc88}
 .currencies .gem {width:2.15em;height:2.15em}
 .preferences {display:grid;gap:18px;padding:4px 0}
-.preferences fieldset {padding:0;border:0;margin:0;min-width:0}
-.preferences legend,.preferences label {color:#ebcc92;font-weight:500}
-.preferences legend {padding:0;margin-bottom:9px}
-.preferences fieldset>div,.preferences label {display:flex;align-items:center;gap:8px}
+.preferences [role=group] {min-width:0}
+.preferences [role=group]>span,.preferences label {color:#ebcc92;font-weight:500;white-space:nowrap}
+.preferences [role=group]>span {display:block;margin-bottom:9px}
+.preferences [role=group]>div,.preferences label {display:flex;align-items:center;gap:8px;min-width:0}
 .preferences button {flex:1;white-space:nowrap;background:#102e30;color:#ddd6bb;padding:10px 3px;border-radius:5px;border:1px solid #ccb88652}
 .preferences button[aria-pressed=true] {background:#f1d293;color:#1d3028;border-color:#ffe7af;font-weight:bold}
 .preferences button:hover {border-color:#f5d395}
@@ -63,11 +63,13 @@
 }
 @media(max-height:520px) and (orientation:landscape){
   .preferences {gap:9px}
-  .preferences legend {margin:0}
-  .preferences fieldset {display:grid;grid-template-columns:5.5em 1fr;align-items:center}
-  .preferences legend {float:left}
+  .preferences [role=group],.preferences label {
+    display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;column-gap:.5em
+  }
+  .preferences [role=group]>span {margin:0}
+  .preferences label {grid-template-columns:5em minmax(0,1fr) auto}
+  .preferences input {width:100%;margin:0}
   .preferences button {padding:7px 4px}
-  .preferences label {gap:1em}
   .phone-land .patron .portrait.guest-art {width:min(62px,17dvh);flex:none}
   .phone-land .stack {gap:.3em}
 }

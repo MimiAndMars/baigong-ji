@@ -2,6 +2,13 @@ import {cardName,nobleName,escapeText,icon,tool,gem,chip,frame,emblem,pawns,poin
 
 import {players} from './players.js'
 
+export const gameTitle='百工集'
+export const brand=`<div class="brand">
+  <div class="crest">${emblem}</div>
+  <h1>${gameTitle}</h1>
+  <div class="subtitle"><i></i>锦市争珍<i></i></div>
+</div>`
+
 export function toolbar(s) {
   const full=!!document.fullscreenElement
   return `<nav class="tools" aria-label="游戏菜单">
@@ -22,11 +29,7 @@ export function landing(s) {
   return `<section id="landing">
    <div class="harbor"></div>${frame}${toolbar(s)}
    <div class="menu">
-    <div class="brand">
-      <div class="crest">${emblem}</div>
-      <h1>璀璨宝石</h1>
-      <div class="english"><i></i>百工集<i></i></div>
-    </div>
+    ${brand}
     <div class="setup">
       <h2>选择电脑对手</h2>
       <div class="counts" role="group" aria-label="电脑对手数量">
@@ -163,7 +166,7 @@ export function table(s) {
   const turn=over(g)?'已结束':!self?playerName(m,g.current)+' 行动中':g.phase==='return'?'退还筹码':g.phase==='noble'?'选择贵客':'你的回合'
   return `<section id="table" data-players="${g.players.length}" data-version="${g.version}" data-busy="${s.busy}" style="--num:${g.players.length}">
    <header>
-     <div class="wordmark">${emblem}<h1>璀璨宝石</h1></div>
+     <div class="wordmark">${emblem}<h1>${gameTitle}</h1></div>
      <div class="turn ${self?'':'waiting'}" role="status"><span>${g.final_round?'最后一轮':'第 '+number(round(g))+' 轮'}</span><b>${turn}</b></div>
      <div class="goal">${s.lan?`<button data-act="roomMenu">${icon('users')} 房间 ${m.room.code}</button>`:icon('crown')+'目标 15 分'}</div>
      ${toolbar(s)}

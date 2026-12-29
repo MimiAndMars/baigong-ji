@@ -152,6 +152,7 @@ function selectToken(button) {
   const canAdd=compatible(options,s.chosen).some(a=>a.tokens[i]>s.chosen[i])
   s.chosen[i]=canAdd?s.chosen[i]+1:0
   dialog.innerHTML=panelContent(s)
+  dialog.querySelector('[data-return="'+i+'"]').focus({preventScroll:true})
 }
 function confirmAction(kind) {
   const moves=s.match.actions.filter(a=>a.type===kind)

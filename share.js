@@ -37,7 +37,7 @@ export function showShare(){
     catch {input.select(); input.setSelectionRange(0,url.length); status.textContent='已选中链接，长按即可复制'}
   }
   if (navigator.share) dlg.querySelector('.secondary').onclick=async()=>{
-    try { await navigator.share({title:'璀璨宝石 · 百工集',text:'邀你来百工集对弈，手机横屏就能玩。',url}) }
+    try { await navigator.share({title:'百工集 · 锦市争珍',text:'邀你来百工集对弈，手机横屏就能玩。',url}) }
     catch(e) { if(e.name!=='AbortError')status.textContent='请复制链接分享' }
   }
   document.body.append(dlg)

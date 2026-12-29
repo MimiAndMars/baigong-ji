@@ -1,5 +1,5 @@
 import {icon,tool,frame,emblem,avatar,escapeText as esc,disable,difficulty,number} from './art.js'
-import {toolbar} from './pages.js'
+import {toolbar,brand,gameTitle} from './pages.js'
 import {addOpponent} from './picker.js'
 import {players} from './players.js'
 
@@ -24,10 +24,7 @@ function welcomeTip(s) {
 
 function welcome(s) {
   return `<section id="landing"><div class="harbor"></div>${frame}${toolbar(s)}
-    <div class="menu"><div class="brand">
-      <div class="crest">${emblem}</div><h1>璀璨宝石</h1>
-      <div class="english"><i></i>百工集<i></i></div>
-    </div>
+    <div class="menu">${brand}
     <div class="setup"><h2>${icon('wifi')} ${mode(s)}</h2>
       ${button('create',icon('plus')+'创建房间','primary launch')}
       ${button('join',icon('users')+'加入房间','secondary launch')}
@@ -77,7 +74,7 @@ export function lobby(s) {
     <div class="harbor"></div>${frame}
     <div class="salon">
       <div class="salon-head">
-        <div class="wordmark">${emblem}<h1>璀璨宝石</h1><span>${mode(s)}</span></div>
+        <div class="wordmark">${emblem}<h1>${gameTitle}</h1><span>${mode(s)}</span></div>
         ${toolbar(s)}
       </div>
       <div class="roombox">

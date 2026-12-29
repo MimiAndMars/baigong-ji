@@ -24,7 +24,7 @@ button svg,button img {pointer-events:none}
 .icon {overflow:visible}
 .gem {object-fit:contain;filter:drop-shadow(0 2px 2px #01080d99)}
 .loading {display:grid;min-height:100svh;place-content:center;gap:16px;text-align:center;color:var(--gold);padding:20px}
-.tools,.tool,.primary,.secondary,.count,.level,.continue,.crest,.english {display:flex;align-items:center;justify-content:center}
+.tools,.tool,.primary,.secondary,.count,.level,.continue,.crest,.subtitle {display:flex;align-items:center;justify-content:center}
 .tools {gap:12px}
 .tool {color:#ffe4ad;width:42px;height:42px;border-radius:50%;background:#071b24c7;box-shadow:inset 0 0 0 3px #05132154,0 3px 10px #040d1938;border:1px solid #d7b46a9e}
 .tool.with-label {gap:9px;width:auto;border-radius:24px;padding:0 17px;font-size:14px;letter-spacing:.06em}
@@ -57,17 +57,17 @@ button svg,button img {pointer-events:none}
 #landing .tools {position:absolute;z-index:2;top:calc(var(--edge) + 22px);right:calc(var(--edge) + 30px)}
 .menu {width:var(--menu-width);margin:54px 0 54px max(5.2vw,calc(23.5vw - var(--menu-width)/2));text-align:center;
   filter:drop-shadow(0 6px 14px #010a0d7a)}
-.crest,.english {color:#e8bf75}
+.crest,.subtitle {color:#e8bf75}
 .emblem {width:clamp(80px,min(9vw,14vh),165px);display:block;flex:none;filter:drop-shadow(0 3px 5px #00121f)}
 .crest:before,.crest:after {content:"";width:22%;height:1px;background:linear-gradient(90deg,transparent,#deac5e)}
 .crest:after {transform:rotate(180deg)}
 .brand h1,.wordmark h1 {background:linear-gradient(175deg,#fff9d4 13%,#ffe8a7 38%,#f5cd77 60%,#dfaa51 80%,#ffd793);background-clip:text;color:transparent;
   filter:drop-shadow(0 2px #825522) drop-shadow(0 3px 4px #0009);white-space:nowrap}
-.brand h1 {font-size:calc(var(--menu-width) * .227);letter-spacing:.086em;line-height:1.33;text-indent:.086em;font-weight:900}
-.english {font:500 calc(var(--menu-width) * .045) Georgia,"Times New Roman",serif;letter-spacing:.47em;margin:9px 0 0;line-height:1}
-.english i {position:relative;width:12%;height:1px;background:linear-gradient(90deg,transparent,#e9c27e);margin:0 1.25em}
-.english i:after {content:"";display:block;position:absolute;right:0;top:-2px;width:5px;height:5px;background:#ffd983;transform:rotate(45deg)}
-.english i:last-child {transform:rotate(180deg);margin-left:.78em}
+.brand h1 {font-size:calc(var(--menu-width) * .245);letter-spacing:.16em;line-height:1.23;text-indent:.16em;font-weight:900}
+.subtitle {font:500 calc(var(--menu-width) * .05) var(--serif);letter-spacing:.42em;margin:9px 0 0;line-height:1}
+.subtitle i {position:relative;width:12%;height:1px;background:linear-gradient(90deg,transparent,#e9c27e);margin:0 1.25em}
+.subtitle i:after {content:"";display:block;position:absolute;right:0;top:-2px;width:5px;height:5px;background:#ffd983;transform:rotate(45deg)}
+.subtitle i:last-child {transform:rotate(180deg);margin-left:.83em}
 .setup {width:89%;margin:clamp(28px,6vh,80px) auto 0}
 .setup h2 {font:500 clamp(15px,1.12vw,21px)/1.3 "Microsoft YaHei",sans-serif;color:#f7e4bd;letter-spacing:.18em;text-indent:.18em}
 .counts {display:flex;gap:4%;margin:clamp(14px,2vh,24px) 0 0}
@@ -96,7 +96,7 @@ button svg,button img {pointer-events:none}
   .menu {margin-top:34px;margin-bottom:34px}
   .setup {margin-top:22px}
   #landing {--menu-width:clamp(315px,28vw,390px)}
-  .english {margin-top:4px}
+  .subtitle {margin-top:4px}
   .emblem {width:70px}
   .level {margin:5px auto 8px}
 }
@@ -106,7 +106,7 @@ button svg,button img {pointer-events:none}
   .menu {margin: max(100px,32svh) auto max(38px,6svh)}
   .brand h1 {font-size:calc(var(--menu-width) * .207)}
   .emblem {width:72px}
-  .english {font-size:14px}
+  .subtitle {font-size:14px}
   .setup {margin-top:clamp(20px,4svh,36px);width:95%}
   #landing .tools {right:28px;top:28px;gap:8px}
   .tool {width:36px;height:36px}
@@ -162,8 +162,8 @@ html.phone-land #landing .tool[data-act="league"] span {display:inline}
 html.phone-land #landing .menu {margin:0 0 0 min(6vw,9dvh)}
 html.phone-land #landing .crest {display:flex}
 html.phone-land #landing .emblem {width:min(14dvh,108px)}
-html.phone-land #landing .brand h1 {font-size:calc(var(--menu-width) * .207);line-height:1.14}
-html.phone-land #landing .english {margin-top:1dvh;font-size:clamp(11px,3.35dvh,18px)}
+html.phone-land #landing .brand h1 {font-size:calc(var(--menu-width) * .225);line-height:1.06}
+html.phone-land #landing .subtitle {margin-top:1dvh;font-size:clamp(11px,3.35dvh,18px)}
 html.phone-land #landing .setup {width:92%;margin:clamp(12px,4.4dvh,36px) auto 0}
 html.phone-land #landing .setup h2 {font-size:clamp(13px,3.65dvh,19px);margin:0}
 html.phone-land #landing .counts {margin-top:clamp(9px,2.9dvh,18px)}
@@ -185,7 +185,7 @@ html.phone-land #landing .continue {min-height:var(--tap);margin-top:1dvh;font-s
   html.phone-land #landing .level {margin:0 auto}
 }
 @media (max-height:285px) {
-  html.phone-land #landing .english,html.phone-land #landing .setup h2 {display:none}
+  html.phone-land #landing .subtitle,html.phone-land #landing .setup h2 {display:none}
   html.phone-land #landing .counts {margin-top:0}
   html.phone-land #landing .continue {margin-top:0}
   html.phone-land #landing .brand h1 {font-size:14dvh}

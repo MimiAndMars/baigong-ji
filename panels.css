@@ -34,13 +34,67 @@ dialog h3 :is(.gem,.icon) {margin-right:7px}
 .badge {gap:2px}
 .change {font-size:.83em;margin-left:auto;color:var(--gold);padding:6px 9px}
 .reserve-note {font-size:.9em}
-.return-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.return-grid button {display:grid;justify-items:center;gap:10px;padding:14px 3px 9px;font-size:.9em;border:1px solid #b4ad8459;border-radius:9px}
-.return-grid button:disabled {opacity:.4}
-.return-grid .chip {width:min(13vw,54px);height:auto}
-.return-grid button {row-gap:14px}
 dialog .error {color:#ffcc95;margin-top:16px}
-.return-grid b {color:var(--gold)}
+/* The original holdings stay visible while the player previews deductions. */
+dialog#panel[data-page=return] {
+  --coin-size:46px;--qty-row:34px;--return-gap:13px;
+  width:min(736px,95vw);font-variant-numeric:tabular-nums
+}
+#panel[data-page=return] .dialog-head {padding:0;margin-bottom:var(--return-gap);border:0}
+#panel[data-page=return] h2 {width:100%;display:flex;align-items:center;justify-content:space-between}
+#panel[data-page=return] h2 small {font:normal .69em/1.4 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;color:var(--light)}
+.return-counts {
+  display:grid;grid-template-columns:repeat(3,1fr);text-align:center;
+  padding:.7em 0;border-block:1px solid var(--line);background:linear-gradient(90deg,transparent,#061c2477 12% 88%,transparent)
+}
+.return-counts span {display:flex;align-items:center;justify-content:center;gap:.35em;white-space:nowrap;color:var(--light)}
+.return-counts span+span {border-left:1px solid var(--line)}
+.return-counts b {font-size:1.75em;line-height:1.1;color:var(--gold)}
+.return-counts [data-count-needed] {color:#ffb67c}
+.return-counts.ready b:not([data-count-held]) {color:var(--teal)}
+.return-grid {display:grid;grid-template-columns:3.2em repeat(6,minmax(0,1fr));gap:8px;margin-top:var(--return-gap)}
+.return-labels,.return-grid button {
+  display:grid;grid-template-rows:calc(var(--coin-size) + 2.35em) repeat(3,var(--qty-row));
+  align-items:center;justify-items:center;padding:.65em 0 .3em;border:1px solid transparent
+}
+.return-labels {color:#c1d6d3}
+.return-labels span:first-child {align-self:end;margin-bottom:.5em}
+.return-grid button {border-color:#b4ad8459;border-radius:9px;background:#061d254d;color:#f8ebd3}
+.return-grid button:not(:disabled):hover {border-color:var(--gold)}
+.return-grid button.picked {background:#1a5450}
+.return-grid button.empty {color:#a2b7b6}
+.return-grid button.empty .chip {opacity:.45}
+.return-kind {display:grid;justify-items:center;gap:.55em;align-self:start;white-space:nowrap}
+.return-grid .chip {width:var(--coin-size);height:var(--coin-size);box-shadow:0 2px 0 var(--shade),0 3px 0 #07141e,0 4px 0 var(--jewel)}
+.return-grid [data-held] {font-size:1.55em}
+.return-amount {width:84%;padding:.14em 0;line-height:1.25;color:#8ea9aa;border-block:1px solid #bdd5c81f}
+.picked .return-amount {font-size:1.12em;font-weight:bold;color:#ffcd8e;background:#0a242963;border-radius:5px}
+.return-grid [data-left] {font-size:1.16em;color:#bbd1cf}
+.return-grid .picked [data-left] {color:var(--teal)}
+.return-hint {text-align:center;font-size:.9em;line-height:1.45;margin-top:var(--return-gap)}
+#panel[data-page=return] .dialog-actions {margin-top:var(--return-gap)}
+@media(max-height:520px),(max-width:660px) {
+  dialog#panel[data-page=return] {--coin-size:clamp(27px,9.2dvh,38px);--qty-row:clamp(20px,6.6dvh,27px);--return-gap:8px;font-size:13px;padding:13px 18px}
+  .return-counts {padding:.46em 0}
+  .return-counts b {font-size:1.58em}
+  .return-grid {gap:5px;grid-template-columns:2.8em repeat(6,minmax(0,1fr))}
+  .return-grid [data-held] {font-size:1.38em}
+  .return-grid [data-left] {font-size:1.15em}
+  .return-amount {padding:0}
+  .return-hint {font-size:.93em}
+}
+@media (max-height:350px) {
+  dialog#panel[data-page=return] {--return-gap:5px;--coin-size:26px;--qty-row:20px;padding:9px 14px;font-size:12px}
+  .return-grid button,.return-labels {padding-block:5px 2px}
+  .return-counts {padding:.35em 0}
+  #panel[data-page=return] .dialog-actions button {min-height:32px}
+}
+@media (max-width:490px) {
+  dialog#panel[data-page=return] {--coin-size:26px;padding-inline:10px;font-size:12px}
+  .return-grid {gap:3px;grid-template-columns:2.1em repeat(6,minmax(0,1fr))}
+  .return-counts span {flex-wrap:wrap;gap:2px}
+  .return-kind {font-size:11px}
+}
 .patron {gap:18px;text-align:left}
 .patron .portrait {width:min(20vw,85px);aspect-ratio:1;border-radius:9px;box-shadow:0 0 0 1px var(--brass)}
 .patron-choice {border:1px solid var(--line);width:100%;padding:12px;border-radius:8px;margin-top:12px}
@@ -76,8 +130,6 @@ dialog .error {color:#ffcc95;margin-top:16px}
   .change {font-size:.87em;padding:6px}
   .dialog-head {margin-bottom:13px;padding-bottom:10px}
   .purchases {grid-template-columns:repeat(4,1fr)}
-  .return-grid {gap:5px}
-  .return-grid button {font-size:12px}
   .patron-choice {padding:8px}
   .requirements {font-size:13px}
   .requirements .gem {margin-right:2px}

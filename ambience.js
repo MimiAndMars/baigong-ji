@@ -73,10 +73,10 @@ document.addEventListener('visibilitychange',()=>{
 export function preferencePanel(s){
   const choice=(key,value,title,selected)=>`<button data-option="${key}" value="${value}" aria-pressed="${selected}">${title}</button>`
   return `<div class="preferences">
-    <fieldset><legend>回合动画</legend><div>${speeds.map(([id,name])=>choice('tempo',id,name,id===getTurnSpeed())).join('')}</div></fieldset>
-    <fieldset><legend>背景音乐</legend><div>${tracks.map(([id,name])=>choice('track',id,name,enabled&&track===id)).join('')}${choice('track','off','关闭',!enabled)}</div></fieldset>
-    <label>配乐音量 <input type="range" min="0" max="100" value="${volume}" id="music-volume" aria-label="配乐音量"><output>${volume}%</output></label>
-    <fieldset><legend>点击音效</legend><div>${choice('sfx','on','开启',s.sound)}${choice('sfx','off','关闭',!s.sound)}</div></fieldset>
+    <div role="group" aria-labelledby="tempo-label"><span id="tempo-label">回合动画</span><div>${speeds.map(([id,name])=>choice('tempo',id,name,id===getTurnSpeed())).join('')}</div></div>
+    <div role="group" aria-labelledby="track-label"><span id="track-label">背景音乐</span><div>${tracks.map(([id,name])=>choice('track',id,name,enabled&&track===id)).join('')}${choice('track','off','关闭',!enabled)}</div></div>
+    <label><span>配乐音量</span><input type="range" min="0" max="100" value="${volume}" id="music-volume" aria-label="配乐音量"><output>${volume}%</output></label>
+    <div role="group" aria-labelledby="sfx-label"><span id="sfx-label">点击音效</span><div>${choice('sfx','on','开启',s.sound)}${choice('sfx','off','关闭',!s.sound)}</div></div>
     <small id="sound-status" role="status">${err}</small></div>`
 }
 export function setPreference(s,button){
