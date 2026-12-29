@@ -23,8 +23,12 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
 .bot-tier {display:grid;grid-template-columns:88px repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .bot-tier button:only-of-type {grid-column:2/-1}
 .bot-grid button:focus-visible {outline-offset:-3px}
-.gen-two {position:relative;display:block;flex:none}
+.bot-portrait {position:relative;display:block;flex:none}
 .gen-two .portrait {border-color:#79d7c6}
+.portrait.prophet {background:#c78c49 url("art-prophet.webp") center / cover no-repeat}
+.gen-three .gen-mark {
+  color:#ffedbd;border-color:#f5cf85;background:linear-gradient(145deg,#af522e,#6e201c)
+}
 /* The 5 × 2 sheet contains 4:5 busts. Crop to a circle without stretching. */
 .portrait.artisan {position:relative;overflow:hidden;background:#c78c49}
 .portrait.artisan::before {
@@ -54,6 +58,15 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
 .bot-seat button:first-child>span:nth-child(2) {font-size:.9em}
 .bot-seat .icon {margin-left:auto;width:14px}
 .bot-grid button {padding:9px 12px}
+.bot-tier[aria-label="宗师"] button {
+  justify-content:center
+}
+.bot-tier[aria-label="宗师"] button:not([aria-pressed=true]):not(:hover) {
+  border-color:#e5b96594;
+  background:linear-gradient(105deg,#38272675,#66433096,#38272675)
+}
+.bot-tier[aria-label="宗师"] .bot-summary {flex:0 1 auto}
+.bot-tier[aria-label="宗师"] .bot-stars {color:#ffdb8c}
 .bot-summary {flex:1;min-width:0}
 .bot-name {display:flex;align-items:center;flex-wrap:wrap;gap:3px 9px}
 .bot-name>* {white-space:nowrap}
@@ -69,7 +82,7 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
   background:linear-gradient(90deg,transparent,#d9bd770e);border-right:1px solid var(--line)
 }
 .bot-tier .bot-stars span {align-items:center}
-.bot-tier .bot-stars .icon:nth-child(6) {width:16px;height:16px;stroke-width:2}
+.bot-tier[aria-label="大师"] .bot-stars .icon:nth-child(6) {width:16px;height:16px;stroke-width:2}
 .bot-champion {border:1px solid #d2996f6b;border-radius:4px;padding:0 4px;color:#f9dcb4;background:#8b3323;font-size:11px}
 .bot-profile {display:flex;align-items:center;gap:14px;margin:0 0 16px}
 .bot-profile .bot-stars,.bot-profile .bot-champion {margin-left:9px}
@@ -84,6 +97,7 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
   .bot-grid .portrait {width:46px;height:46px}
 }
 @media (max-height:770px) {
+  .bot-grid {gap:5px}
   .bot-grid button {padding-block:4px}
   .bot-grid .portrait {width:43px;height:43px}
   .bot-grid small {margin-top:2px}
@@ -109,7 +123,7 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
 @media (max-width:560px) {
   .bot-tier {grid-template-columns:54px repeat(2,minmax(0,1fr))}
   .bot-tier .bot-stars .icon {width:8px;height:8px}
-  .bot-tier .bot-stars .icon:nth-child(6) {width:12px;height:12px}
+  .bot-tier[aria-label="大师"] .bot-stars .icon:nth-child(6) {width:12px;height:12px}
   .bot-grid .portrait {width:26px;height:26px}
   .bot-grid button {padding:5px;gap:6px}
   .bot-grid small,.bot-title {font-size:11px}
@@ -124,12 +138,12 @@ dialog#panel:is([data-page=settings],[data-page=add]) {width:min(852px,95vw);pad
   .bot-tier .bot-champion {padding:0 2px;font-size:10px}
 }
 @media (max-width:385px),(max-width:530px) and (max-height:520px) {
-  .bot-seat button .portrait,.bot-seat .gen-two,.bot-seat .icon {display:none}
+  .bot-seat button .portrait,.bot-seat .bot-portrait,.bot-seat .icon {display:none}
   .bot-grid button {padding:4px}
   .bot-name {gap:2px}
 }
 @media (max-width:374px) {
-  .bot .player .gen-two {display:none}
+  .bot .player .bot-portrait {display:none}
 }
 @media (max-height:520px) {
   html dialog#panel:is([data-page=settings],[data-page=add]) {padding:10px 15px;font-size:13px}

@@ -1,5 +1,6 @@
 // PeerJS handles rendezvous. Only the host tab owns the room and its private state.
 import {Room} from './room.js'
+import {prepare} from './prophet.js'
 import {validKey,nickname,checkSnapshot} from './check.js'
 import {Transport,send,token} from './transport.js'
 
@@ -191,6 +192,7 @@ class Party {
   }
   async act(op,body) {
     if(this.host) {
+      if (op==='start') await prepare(this.room.seats.map(s=>s.bot))
       this.room.change(op,this.info.key,body)
       this.broadcast()
       return this.current
@@ -209,6 +211,7 @@ class Party {
 }
 
 async function start(info,room) {
+  if (room?.game && !room.game.isOver) await prepare(room.seats.map(s=>s.bot))
   const party=new Party(info,room)
   try {await party.open()}
   catch(e){party.transport?.destroy();throw e}

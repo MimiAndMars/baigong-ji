@@ -1,14 +1,15 @@
 import {GameEngine} from './engine.js'
-import {chooseAction} from './ai.js'
-import {catalog,models} from './data.js'
+import {botMove,prepare} from './prophet.js'
+import {catalog} from './data.js'
+import {validBot} from './check.js'
 
 const valid = bots => Array.isArray(bots) && bots.length>=1 && bots.length<=3 &&
-  bots.every(id=>typeof id==='string' && (['greedy','random'].includes(id)||Object.hasOwn(models,id)))
+  bots.every(validBot)
 const conflict = {error:'牌桌已变化，请重新选择。',status:409}
 let cached
 
 // Keep the shuffle and private cards inside this worker. Only a sanitized snapshot reaches the table.
-export function run({path,body,raw}) {
+export async function run({path,body,raw}) {
   let game,id,bots
   if (path==='new') {
     bots=body.bots
@@ -28,6 +29,7 @@ export function run({path,body,raw}) {
       return path==='game'?{view:{game:null,notice:'上次存档无法读取，开始新对局后将替换它。'}}:conflict
     }
   }
+  if (!game.isOver) await prepare([null,...bots])
   const frames=[]
   if (path==='action') {
     if (body.id!==id || game.version!==body.version || game.isOver) return conflict
@@ -37,7 +39,7 @@ export function run({path,body,raw}) {
     while (!game.isOver && game.current!==0) {
       frames.push(game.playerView())
       const seat=game.current
-      const move=chooseAction(bots[seat-1],game.playerView(seat),game.legalActions(seat),models,catalog)
+      const move=botMove(bots[seat-1],game)
       game.apply(seat,move,game.version)
     }
   }

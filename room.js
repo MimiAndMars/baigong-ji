@@ -1,8 +1,8 @@
 // Host-side only. A seat key belongs to its transport connection, never to the
 // submitted command. Send snapshot(key, online) to that connection, never save().
 import {GameEngine} from './engine.js'
-import {chooseAction} from './ai.js'
-import {catalog, models, names} from './data.js'
+import {botMove} from './prophet.js'
+import {catalog, names} from './data.js'
 import {nickname, validBot, validKey} from './check.js'
 
 const fields = {
@@ -117,7 +117,7 @@ export class Room {
     while (!game.isOver && seats[game.current].bot) {
       const seat = game.current
       frames.push(game.playerView())
-      const action = chooseAction(seats[seat].bot,game.playerView(seat),game.legalActions(seat),models,catalog)
+      const action = botMove(seats[seat].bot,game)
       game.apply(seat,action,game.version)
     }
     this.game = game

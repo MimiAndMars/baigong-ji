@@ -6,20 +6,21 @@ const read = async path => {
 }
 const readBoards = dir => Promise.all(['league','league3','league4']
   .map(name=>read(dir+name+'.json').catch(()=>null)))
-const [roster, first, second, third, fourth] = await Promise.all([
-  read('roster.json'),readBoards(''),readBoards('season2-'),readBoards('season3-'),readBoards('season4-')
+const [roster, first, second, third, fourth, fifth] = await Promise.all([
+  read('roster.json'),readBoards(''),readBoards('season2-'),readBoards('season3-'),readBoards('season4-'),readBoards('season5-')
 ])
 export {roster}
 export const players = Object.fromEntries(roster.map(p=>[p.id,p]))
-const models = roster.filter(p=>p.id.startsWith('m'))
-const original = models.filter(p=>(p.generation??1)===1)
-const secondGeneration = models.filter(p=>p.generation===2)
-const active = secondGeneration.filter(p=>p.active!==false)
+export const isModel = id => Boolean(players[id]?.generation || players[id]?.id?.startsWith('m'))
+const original = roster.filter(p=>isModel(p.id) && (p.generation??1)===1)
+const secondGeneration = roster.filter(p=>p.generation===2)
+const active = roster.filter(p=>isModel(p.id) && p.active!==false)
 export const playable = id => active.some(p=>p.id===id) || id==='greedy' || id==='random'
 
 // The current roster expands over time. Freeze each season's expected entrants
 // and never fill an incomplete set of boards with another season's results.
 function season(number, reports, entrants) {
+  if (entrants.some(p=>!p)) return null
   const [duel] = reports
   const includesEveryone = table => Array.isArray(table?.ranking) && (table.season ?? 1) === number &&
     table.ranking.length===entrants.length && entrants.every(p=>
@@ -39,30 +40,37 @@ function season(number, reports, entrants) {
 }
 export const seasons = {}
 const classic = season(1, first, original)
-const previous = season(2, second, models.filter(p=>original.includes(p) || p.id==='m11'))
-const mixed = models.length===20 && season(3, third, models)
-const latest = secondGeneration.length===10 && season(4, fourth, secondGeneration)
+const previous = season(2, second, [...original, players.m11])
+const mixed = season(3, third, [...original,...secondGeneration])
 if (classic) seasons[1] = classic
 if (previous?.[3] && previous[4]) seasons[2] = previous
 if (mixed?.[3] && mixed[4]) seasons[3] = mixed
-const overall = latest?.[2]?.overall
-if (latest?.[3] && latest[4] && Array.isArray(overall) && overall.length===secondGeneration.length &&
-    new Set(overall.map(row=>row.id)).size===overall.length && overall.every((row,i)=>
-      row.rank===i+1 && Number.isFinite(row.mean_rank) && Number.isFinite(row.relative_rate) &&
-      Number.isInteger(row.previous_rank) &&
-      [2,3,4].every((size,j)=>Number.isInteger(row.previous?.[j]) && Number.isInteger(row.ranks?.[j]) &&
-        latest[size].ranking.find(p=>p.id===row.id)?.rank===row.ranks[j]))) seasons[4] = latest
-export const currentSeason = seasons[4] ? 4 : seasons[3] ? 3 : seasons[2] ? 2 : 1
+function combinedSeason(number, reports, entrants) {
+  const boards=season(number,reports,entrants)
+  const overall=boards?.[2]?.overall
+  if (boards?.[3] && boards[4] && Array.isArray(overall) && overall.length===entrants.length &&
+      new Set(overall.map(row=>row.id)).size===overall.length && overall.every((row,i)=>
+        row.rank===i+1 && Number.isFinite(row.mean_rank) && Number.isFinite(row.relative_rate) &&
+        (row.id==='prophet' ? row.previous_rank===null && row.previous===null :
+          Number.isInteger(row.previous_rank) && [0,1,2].every(j=>Number.isInteger(row.previous?.[j]))) &&
+        [2,3,4].every((size,j)=>Number.isInteger(row.ranks?.[j]) &&
+          boards[size].ranking.find(p=>p.id===row.id)?.rank===row.ranks[j]))) seasons[number]=boards
+}
+combinedSeason(4, fourth, secondGeneration)
+combinedSeason(5, fifth, [...secondGeneration, players.prophet])
+export const currentSeason = Math.max(1,...Object.keys(seasons))
 // Archive browsing cannot re-enable retired players, even if the live boards are incomplete.
-const standings = seasons[4] || {}
+const standings = seasons[5] || {}
 export const tableName = n => ['','','双人','三人','四人'][n]
 // Season reports keep their original per-table stars for reproducibility.
 // In-game difficulty is the same in every format, based on the combined league.
-const stars = {新手:1,简单:2,普通:3,困难:4,专家:5,大师:5}
+const stars = {新手:1,简单:2,普通:3,困难:4,专家:5,大师:5,宗师:6}
 export const levels = Object.keys(stars)
 export const gradeStars = level => stars[level]
-export const champion = id => [2,3,4].filter(n=>standings[n]?.ranking[0].id===id)
-  .map(n=>tableName(n)+'冠军').join(' · ')
+export function champion(id, season=5, compact=false) {
+  const wins=[2,3,4].filter(n=>seasons[season]?.[n]?.ranking[0].id===id)
+  return compact && wins.length===3 ? '三榜冠军' : wins.map(n=>tableName(n)+'冠军').join(' · ')
+}
 export const trained = size => standings[size]?.ranking.filter(r=>playable(r.id))
   .map(r=>({...players[r.id],rank:r.rank})) || active
 export function difficulty(id,size) {
@@ -72,7 +80,7 @@ export function difficulty(id,size) {
 }
 export function botName(bot, lineup, slot) {
   const name=players[bot].name
-  if (!bot.startsWith('m')) return name
+  if (!isModel(bot)) return name
   const n=lineup.slice(0,slot).filter(id=>id===bot).length
   return n?name+' '+(n+1):name
 }

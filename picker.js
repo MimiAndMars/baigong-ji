@@ -2,7 +2,11 @@ import {botPortrait, avatar, icon, escapeText} from './art.js'
 import {players, trained, botName, tableName, currentSeason, levels, gradeStars, champion} from './players.js'
 
 function grade(level) {
-  return `<span class="bot-stars"><span aria-hidden="true">${icon('star').repeat(gradeStars(level))}${level==='大师'?icon('crown'):''}</span>${level}</span>`
+  return `<span class="bot-stars" aria-label="${level} · ${gradeStars(level)} 星"><span aria-hidden="true">${icon('star').repeat(gradeStars(level))}${level==='大师'?icon('crown'):''}</span>${level}</span>`
+}
+
+function title(p) {
+  return escapeText(p.title)+(p.generation===3 ? ' · '+escapeText(p.legacy) : '')
 }
 
 function medal(id) {
@@ -14,7 +18,7 @@ export function botProfile(id) {
   const p=players[id]
   if (!p?.level) return ''
   return `<div class="bot-profile">${botPortrait(p)}
-    <span>${escapeText(p.title)}${grade(p.level)}${medal(id)}<small>${escapeText(p.style)}</small></span></div>`
+    <span>${title(p)}${grade(p.level)}${medal(id)}<small>${escapeText(p.style)}</small></span></div>`
 }
 
 function flag(id, slot, selected) {
@@ -26,7 +30,7 @@ function choice(p, slot, selected) {
   return `<button ${flag(p.id,slot,selected)}>
     ${botPortrait(p)}
     <span class="bot-summary">
-      <span class="bot-name"><b>${escapeText(p.name)}</b><span class="bot-title">${escapeText(p.title)}</span>
+      <span class="bot-name"><b>${escapeText(p.name)}</b><span class="bot-title">${title(p)}</span>
         ${medal(p.id)}${p.rank?`<em aria-label="第 ${p.rank} 名">#${p.rank}</em>`:''}</span>
       <small>${escapeText(p.style)}</small>
     </span>
@@ -43,7 +47,7 @@ function choices(size, slot=null, selected=null) {
     </div>`:''
   })
   return `<h3 class="bot-caption">${icon('star')}${slot===null?'按星级选择':'选择对手 '+(slot+1)} · ${levels.length} 档难度
-      ${currentSeason===4?`<small># ${tableName(size)}榜名次</small>`:''}</h3>
+      ${currentSeason===5?`<small># ${tableName(size)}榜名次</small>`:''}</h3>
     <div class="bot-grid" data-size="${size}">${rows.join('')}</div>`
 }
 

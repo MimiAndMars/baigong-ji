@@ -1,6 +1,6 @@
 // Shared UI primitives. The game engine defines all numeric values.
 import {crafts} from './collection.js'
-import {players,botName} from './players.js'
+import {players,botName,isModel} from './players.js'
 export {difficulty} from './players.js'
 export const colors = ['white','blue','green','red','black']
 export const stones = ['珍珠','青花瓷','茶叶','丝绸','火药','金锭']
@@ -10,7 +10,7 @@ export const escapeText = value => String(value).replaceAll('&','&amp;').replace
 export const mySeat = match => match?.room?.me ?? 0
 export const playerName = (match, i) => match?.room
   ? (i === match.room.me ? '你' : escapeText(match.room.seats[i].name))
-  : match.bots[i-1]?.startsWith('m') ? escapeText(botName(match.bots[i-1],match.bots,i-1)) : names[i]
+  : isModel(match.bots[i-1]) ? escapeText(botName(match.bots[i-1],match.bots,i-1)) : names[i]
 export const sum = a => a.reduce((total,v)=>total+v,0)
 export const over = g => ['finished','stalemate'].includes(g.phase)
 export const disable = test => test ? 'disabled' : ''
@@ -61,10 +61,15 @@ export const costs = list => `<span class="costs">${list.map((n,i)=>n?`<b class=
 export const chip = i => `<span class="chip c${i}">${gem(i)}</span>`
 export const points = n => n ? `<span class="points">${n}</span>` : ''
 export const portrait = i => `<span class="portrait" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*50}%"></span>`
-export const botPortrait = p => p.generation===2
-  ? `<span class="gen-two"><span class="portrait artisan" style="--ax:${p.portrait%5*25}%;--ay:${Math.floor(p.portrait/5)*100}%"></span><span class="gen-mark" title="第二代棋手"><span class="sr">第二代</span><span aria-hidden="true">Ⅱ</span></span></span>`
-  : portrait(p.portrait)
-export const avatar = (seat,id) => id?.startsWith('m') ? botPortrait(players[id]) : `<span class="portrait seal-avatar seal-${seat}">${['壹','贰','叁','肆'][seat]}</span>`
+export function botPortrait(p) {
+  if (!p.generation || p.generation===1) return portrait(p.portrait)
+  const third=p.generation===3
+  const label=third?'第三代':'第二代'
+  const art=third ? '<span class="portrait prophet"></span>' :
+    `<span class="portrait artisan" style="--ax:${p.portrait%5*25}%;--ay:${Math.floor(p.portrait/5)*100}%"></span>`
+  return `<span class="bot-portrait ${third?'gen-three':'gen-two'}">${art}<span class="gen-mark" title="${label}棋手"><span class="sr">${label}</span><span aria-hidden="true">${third?'Ⅲ':'Ⅱ'}</span></span></span>`
+}
+export const avatar = (seat,id) => isModel(id) ? botPortrait(players[id]) : `<span class="portrait seal-avatar seal-${seat}">${['壹','贰','叁','肆'][seat]}</span>`
 const patrons=[
   ['霍长明','灯会会首'],['曲兰因','兰亭主人'],['温砚秋','博古馆主'],['苏红绡','锦行少东'],['凤仪夫人','礼仪主事'],
   ['秦沧海','珠船提督'],['陶万春','茶栈掌柜'],['陆青筠','听泉茶客'],['严绣姑','百戏班主'],['白映瓷','瓷庄东家']

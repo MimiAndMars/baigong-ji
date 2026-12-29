@@ -77,6 +77,8 @@ export class GameEngine {
     this.turns = 0
     this.finalRound = false
     this._events = []
+    // This memory is rebuilt on replay. A blind draw contributes only its tier.
+    this._visibleHeld = Array.from({length:players},()=>[])
     this._players = Array.from({length:players}, () => ({
       tokens:zeros(), purchased:[], reserved:[], nobles:[]
     }))
@@ -220,6 +222,7 @@ export class GameEngine {
       case 'take': this._transfer(move.tokens,1); break
       case 'return': this._transfer(move.tokens,-1); break
       case 'reserve':
+        this._visibleHeld[seat].push(move.card ?? (-1-move.tier))
         if (move.tier) player.reserved.push(this._decks[move.tier-1].pop())
         else {
           this._takeMarket(move.card)
@@ -230,7 +233,12 @@ export class GameEngine {
       case 'buy': {
         const index = player.reserved.indexOf(move.card)
         if (index<0) this._takeMarket(move.card)
-        else player.reserved.splice(index,1)
+        else {
+          player.reserved.splice(index,1)
+          const held=this._visibleHeld[seat]
+          const marker=held.includes(move.card)?move.card:-1-this._cards.get(move.card).tier
+          held.splice(held.indexOf(marker),1)
+        }
         this._transfer(move.pay,-1)
         player.purchased.push(move.card)
         break
@@ -255,6 +263,10 @@ export class GameEngine {
     if (player.nobles.length>beforeNobles) event.noble_awarded = player.nobles[player.nobles.length-1]
     if (this.finalRound && !wasFinal) event.triggered_final_round = true
     this._events.push(event)
+  }
+
+  publicReserves() {
+    return this._visibleHeld.map(row=>row.slice())
   }
 
   publicHistory(since=0) {

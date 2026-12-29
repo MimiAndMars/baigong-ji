@@ -19,6 +19,7 @@
   {"id":"m18","name":"钱满仓","style":"先把各色货币攒在手里，买牌时多些选择。","portrait":9,"generation":2,"title":"钱庄掌柜","level":"新手","legacy":"钱庄主"},
   {"id":"m19","name":"沈渡","style":"看准下轮能买的高分牌，这一手先备料。","portrait":6,"generation":2,"title":"船行东家","level":"普通","legacy":"领航员"},
   {"id":"m20","name":"许星衡","style":"往后推演四步，再定眼前这一手。","portrait":2,"generation":2,"title":"制仪匠","level":"专家","legacy":"观星师"},
+  {"id":"prophet","name":"谢知微","style":"先攒折扣，再伺机争贵客、抢重器。","portrait":"prophet","generation":3,"title":"百工掌印","level":"宗师","legacy":"先知 3.1"},
   {"id":"greedy","name":"标准","style":"优先购买可负担的牌","portrait":11},
   {"id":"random","name":"轻松","style":"随机选择合法行动","portrait":11}
 ]

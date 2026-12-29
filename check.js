@@ -4,7 +4,7 @@ import {catalog, models, names} from './data.js'
 
 const cards = new Map(catalog.development.map(c => [c.id,c]))
 const nobles = new Map(catalog.nobles.map(n => [n.id,n]))
-const bots = new Set(['random','greedy',...Object.keys(names).filter(id => Object.hasOwn(models,id))])
+const bots = new Set(['random','greedy',...Object.keys(names).filter(id => id==='prophet' || Object.hasOwn(models,id))])
 const boolean = v => typeof v==='boolean'
 const number = (v,max=Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v>=0 && v<=max
 const list = (v,max,min=max) => Array.isArray(v) && v.length>=min && v.length<=max

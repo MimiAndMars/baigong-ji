@@ -6,14 +6,14 @@ const gap = margin => (margin > 0 ? '+' : '') + margin.toFixed(2)
 const rate = s => (s.wins + s.draws / 2) / s.games
 const points = p => String(Number(p.toFixed(2)))
 const format = {2:'双人',3:'三人',4:'四人'}
-const seasonNames = {1:'第一季',2:'第二季',3:'第三季',4:'第四季'}
+const seasonNames = {1:'第一季',2:'第二季',3:'第三季',4:'第四季',5:'第五季'}
 const reverse = s => ({...s, wins:s.losses, losses:s.wins})
 const key = (a,b) => a + ':' + b
 const heat = score => score > .5 ? 'ahead' : score < .5 ? 'behind' : 'even'
 function stars(p) {
   const n=p.level ? gradeStars(p.level) : p.stars
   const label=p.level ? p.level+' · '+n+' 星' : n+' 星'
-  return `<span class="lg-stars" role="img" aria-label="${label}" title="${label}">${icon('star').repeat(n)}<span>${icon('star').repeat(5-n)}</span>${p.level==='大师'?icon('crown'):''}</span>`
+  return `<span class="lg-stars" role="img" aria-label="${label}" title="${label}">${icon('star').repeat(n)}<span>${icon('star').repeat(Math.max(0,5-n))}</span>${p.level==='大师'?icon('crown'):''}</span>`
 }
 const matrixIcon = `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>`
 
@@ -84,9 +84,10 @@ function challengeButton(p) {
 }
 
 function identity(p, heading) {
-  const title=[p.title,p.level,p.level&&champion(p.id)].filter(Boolean).join(' · ')
+  const title=[p.title,p.level,p.level&&champion(p.id,p.season,true)].filter(Boolean).join(' · ')
+  const alias=p.generation===3 ? p.legacy : p.legacy && '原名 '+p.legacy
   return `<div class="lg-identity">${botPortrait(p)}
-      <div><span>${heading}</span><h3>${p.name}${p.legacy?`<small>原名 ${p.legacy}</small>`:''}</h3>
+      <div><span>${heading}</span><h3>${p.name}${alias?`<small>${alias}</small>`:''}</h3>
       ${title?`<span class="lg-occupation">${title}</span>`:''}<p>${p.style}</p></div>
     </div>`
 }
@@ -144,6 +145,7 @@ function duel(p, q, stats, challenge) {
 }
 
 function shift(delta, baseline='双人榜') {
+  if (delta===null) return '<small class="lg-new" title="首次参赛"><span class="sr">首次参赛</span><span aria-hidden="true">新</span></small>'
   const text = delta > 0 ? '上升' : '下降'
   const title = delta ? '比'+baseline+text+Math.abs(delta)+'名' : '与'+baseline+'持平'
   return `<small class="${delta > 0 ? 'ahead' : delta < 0 ? 'behind' : 'even'}" title="${title}">
@@ -174,7 +176,7 @@ function overallTable(series, overall) {
       return `<button class="lg-compare lg-overall lg-row" data-league-player="${escapeText(p.id)}">
         <span class="lg-rank">${s.rank}</span>
         <span class="lg-name">${botPortrait(p)}<span>${p.name}</span></span>
-        ${rows.map((row,i)=>`<span class="lg-change"><span class="sr">${format[i+2]}第</span><b>${row.rank}</b>${shift(s.previous[i]-row.rank,'第三季')}</span>`).join('')}
+        ${rows.map((row,i)=>`<span class="lg-change"><span class="sr">${format[i+2]}第</span><b>${row.rank}</b>${shift(s.previous ? s.previous[i]-row.rank : null,seasonNames[p.season-1])}</span>`).join('')}
         <strong>${s.mean_rank.toFixed(2)}</strong>
       </button>`
     }).join('')}`
@@ -195,13 +197,15 @@ function comparison(series, overall) {
 
 function compareProfile(rows, challenge, boards, compareGenerations, overall) {
   const p = rows[0]
-  const heading = overall ? `综合第 ${overall.rank} 名 · 第三季第 ${overall.previous_rank} 名` : '跨人数对比'
+  const last=seasonNames[p.season-1]
+  const previous=overall?.previous_rank ? `${last}第 ${overall.previous_rank} 名` : '首次参赛'
+  const heading = overall ? `综合第 ${overall.rank} 名 · ${previous}` : '跨人数对比'
   return `${identity(p,heading)}
     ${trend(rows,false,boards[2].length)}
     <table class="lg-records">
-      <thead><tr><th>人数</th>${overall ? '<th>第三季</th><th>第四季</th><th>局数</th>' : '<th>排名</th><th>局数</th><th>积分</th>'}<th>得分率</th></tr></thead>
+      <thead><tr><th>人数</th>${overall ? `<th>${last}</th><th>${seasonNames[p.season]}</th><th>局数</th>` : '<th>排名</th><th>局数</th><th>积分</th>'}<th>得分率</th></tr></thead>
       <tbody>${rows.map((s,i)=>
-        `<tr><th scope="row">${format[i+2]}</th>${overall ? `<td>${overall.previous[i]}</td><td>${s.rank}</td><td>${s.games}</td>` :
+        `<tr><th scope="row">${format[i+2]}</th>${overall ? `<td>${overall.previous?.[i]??'—'}</td><td>${s.rank}</td><td>${s.games}</td>` :
           `<td>${s.rank}</td><td>${s.games}</td><td>${points(s.points)}</td>`}<td>${percent(s.rate)}</td></tr>`).join('')}</tbody>
     </table>
     ${compareGenerations ? `<section class="lg-cohorts"><h4>两代平均得分率</h4>
@@ -214,10 +218,11 @@ function compareProfile(rows, challenge, boards, compareGenerations, overall) {
     ${challenge ? challengeButton(p) : ''}`
 }
 
-function hint(tab,size,overall) {
+function hint(tab,size,overall,season) {
   if (tab === 'matrix') return '行对列的得分率（%），点选方格看详情。<span><i class="ahead"></i>高于 50% <i class="behind"></i>低于 50%</span>'
-  if (tab === 'compare' && overall) return '按综合排名排序，箭头表示较第三季同人数榜的升降。<span>点击棋手查看上季名次和本季战绩。</span>'
+  if (tab === 'compare' && overall) return `按综合排名排序，箭头表示较${seasonNames[season-1]}同人数榜的升降。<span>点击棋手查看上季名次和本季战绩。</span>`
   if (tab === 'compare') return '按双人榜排序。箭头表示相比双人榜升降的名次。<span>点击棋手查看三种人数下的战绩。</span>'
+  if (season===5) return '并列第一平分 1 分。五星加冠为大师，六星为宗师。<span>切换人数可查看对应名次。</span>'
   if (overall) return '并列第一平分 1 分。星级按综合排名固定，五星加冠为大师。<span>切换人数可查看对应名次。</span>'
   if (size > 2) return '独胜得 1 分，并列第一平分 1 分，其余得 0 分。<span>得分率为积分除以局数。</span>'
   return '胜 1 分，平 0.5 分。得分率按积分除以局数。<span>星级按本季名次划分。</span>'
@@ -230,7 +235,7 @@ function seasonData(reports, roster) {
       const bot = roster[row.id]
       return {...row, name:escapeText(bot.name), style:escapeText(bot.style), portrait:bot.portrait,
         title:escapeText(bot.title||''), legacy:escapeText(bot.legacy||''),
-        level:report.season===4 ? bot.level : null, generation:bot.generation}
+        season:report.season,level:report.season>=4 ? bot.level : null, generation:bot.generation}
     })
   }
   const players = boards[2]
@@ -303,7 +308,7 @@ export function openLeague({players:roster, seasons, currentSeason, challenge}) 
       q = players.find(row=>row !== p)
     }
     const current = board.find(row=>row.id === p.id)
-    const subtitle = compare ? (overall ? '综合排名 · 较第三季变化' : '双人、三人、四人排名变化') :
+    const subtitle = compare ? (overall ? `综合排名 · 较${seasonNames[p.season-1]}变化` : '双人、三人、四人排名变化') :
       `${format[size]}循环赛 · ${board.length} 位棋手 · ${reports[size].games.toLocaleString('zh-CN')} 局`
     dialog.querySelector('.lg-title p').textContent = subtitle
     const changed = dialog.dataset.tab !== tab || Number(dialog.dataset.size) !== size
@@ -332,7 +337,7 @@ export function openLeague({players:roster, seasons, currentSeason, challenge}) 
         overall?.find(r=>r.id===p.id)) : profile(current,players,pairs,challenge,size)
     aside.innerHTML = `<button class="lg-back" data-league-back>${icon('back')}返回${title}</button>` + detailsHtml
     aside.scrollTop = 0
-    footer.innerHTML = hint(tab,size,overall)
+    footer.innerHTML = hint(tab,size,overall,p.season)
   }
   function back() {
     dialog.classList.remove('lg-details')
